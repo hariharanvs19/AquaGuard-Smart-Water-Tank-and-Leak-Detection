@@ -1,0 +1,599 @@
+
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="UTF-8"/>
+        <title>AquaGuard Phase 3 — kepler.gl Map (Keyless OpenFreeMap Dark)</title>
+
+        <!--Uber Font-->
+        <link rel="stylesheet" href="https://d1a3f4spazzrp4.cloudfront.net/kepler.gl/uber-fonts/4.0.0/superfine.css">
+
+        <!--MapBox css-->
+        <link href="https://api.tiles.mapbox.com/mapbox-gl-js/v1.1.1/mapbox-gl.css" rel="stylesheet">
+        <link href="https://unpkg.com/maplibre-gl@^3/dist/maplibre-gl.css" rel="stylesheet">
+
+        <!-— facebook open graph tags -->
+        <meta property="og:url" content="http://kepler.gl/" />
+        <meta property="og:title" content="Large-scale WebGL-powered Geospatial Data Visualization Tool" />
+        <meta property="og:description" content="Kepler.gl is a powerful web-based geospatial data analysis tool. Built on a high performance rendering engine and designed for large-scale data sets." />
+        <meta property="og:site_name" content="kepler.gl" />
+        <meta property="og:image" content="https://d1a3f4spazzrp4.cloudfront.net/kepler.gl/kepler.gl-meta-tag.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="800" />
+        <meta property="og:image:height" content="800" />
+
+        <!-— twitter card tags -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:site" content="@openjsf">
+        <meta name="twitter:creator" content="@openjsf">
+        <meta name="twitter:title" content="Large-scale WebGL-powered Geospatial Data Visualization Tool">
+        <meta name="twitter:description" content="Kepler.gl is a powerful web-based geospatial data analysis tool. Built on a high performance rendering engine and designed for large-scale data sets.">
+        <meta name="twitter:image" content="https://d1a3f4spazzrp4.cloudfront.net/kepler.gl/kepler.gl-meta-tag.png" />
+
+        <!--
+          Load React/Redux and the other UMD peer dependencies as ES modules.
+          React >= 19 no longer ships UMD builds, so we pull everything from an
+          ESM CDN (esm.sh) and re-expose them on window as the globals that the
+          kepler.gl UMD bundle (and the inline scripts below) expect.
+
+          IMPORTANT: this file must keep working as a standalone file, i.e. opened
+          directly from disk via the file:// protocol. Native ES module scripts
+          are always fetched with CORS semantics and a file:// document has an
+          opaque (null) origin, so the browser refuses to load native modules or
+          import maps locally. To keep the standalone-file behaviour we run
+          es-module-shims in "shim mode" (importmap-shim / module-shim tags): it
+          is a classic script (loads fine from file://) that resolves the import
+          map and executes the modules as blob: URLs, sidestepping that
+          restriction. The import map pins a single React instance and uses
+          external= so react-redux / styled-components reuse it (otherwise React
+          hooks break).
+        -->
+        <script>
+          // Trigger es-module-shims "shim mode" so it always parses the
+          // importmap-shim / module-shim tags below instead of deferring to the
+          // native loader (which fails under file://).
+          window.esmsInitOptions = {shimMode: true};
+        </script>
+        <script>
+          // Replace the loading overlay with an error message.
+          // Safe to call at any time — once React has mounted and removed
+          // #kepler-load-screen this becomes a no-op.
+          window._keplerShowLoadError = function(msg) {
+            var loadScreen = document.getElementById('kepler-load-screen');
+            if (!loadScreen) return;
+            var spinner = loadScreen.querySelector('.kepler-spinner');
+            var label = loadScreen.querySelector('.kepler-load-label');
+            if (spinner) spinner.style.display = 'none';
+            if (label) label.style.display = 'none';
+            var errEl = document.createElement('div');
+            errEl.className = 'kepler-load-error';
+            errEl.textContent = msg || 'Failed to load the map. Check your internet connection and reload the page.';
+            loadScreen.appendChild(errEl);
+          };
+          // Catch unhandled promise rejections (e.g. ES module imports failing
+          // inside the module-shim script before loadScript is ever called).
+          window.addEventListener('unhandledrejection', function(event) {
+            console.error('kepler.gl: unhandled rejection during map load', event.reason);
+            window._keplerShowLoadError('Failed to load the map. Check your internet connection and reload the page.');
+          });
+        </script>
+        <script src="https://unpkg.com/es-module-shims@2.8.1/dist/es-module-shims.js" crossorigin="anonymous"></script>
+        
+        <script type="importmap-shim">
+          {
+            "imports": {
+              "react": "https://esm.sh/react@19.1.0",
+              "react/jsx-runtime": "https://esm.sh/react@19.1.0/jsx-runtime",
+              "react-dom": "https://esm.sh/react-dom@19.1.0?external=react",
+              "react-dom/client": "https://esm.sh/react-dom@19.1.0/client?external=react",
+              "redux": "https://esm.sh/redux@5.0.1",
+              "react-redux": "https://esm.sh/react-redux@9.3.0?external=react,react-dom,redux",
+              "styled-components": "https://esm.sh/styled-components@6.1.19?external=react,react-dom"
+            }
+          }
+        </script>
+
+        <!--
+          Expose the ES modules as globals for the UMD kepler.gl bundle, then load
+          the kepler.gl UMD script and the app bootstrap script only after those
+          globals are available. The kepler.gl UMD bundle is a classic script
+          (which loads fine from file://), so it is injected dynamically here once
+          the globals are in place to guarantee the correct ordering.
+        -->
+        <script type="module-shim">
+          import * as React from 'react';
+          import * as ReactDOM from 'react-dom';
+          import * as ReactDOMClient from 'react-dom/client';
+          import * as Redux from 'redux';
+          import * as ReactRedux from 'react-redux';
+          import * as StyledComponents from 'styled-components';
+
+          // esm.sh namespaces expose the module's default export under .default.
+          // Normalize so the globals match the shape the React 18 UMD builds had:
+          // - React / Redux / ReactRedux keep their full namespace (named exports).
+          // - ReactDOM merges the classic + client entry so both createPortal and
+          //   createRoot are available (createRoot moved to react-dom/client in v19).
+          // - styled-components' global must be the callable default (styled) with
+          //   its named exports (ThemeProvider, withTheme, css, keyframes, ...)
+          //   attached, since the kepler.gl bundle relies on both.
+          window.React = React.default || React;
+          window.ReactDOM = Object.assign({}, ReactDOM.default || ReactDOM, ReactDOMClient);
+          window.Redux = Redux.default || Redux;
+          window.ReactRedux = ReactRedux.default || ReactRedux;
+          window.styled = Object.assign(StyledComponents.default, StyledComponents);
+
+          function loadScript(src) {
+            return new Promise(function(resolve, reject) {
+              var script = document.createElement('script');
+              script.src = src;
+              script.crossOrigin = 'anonymous';
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+
+          // Load the kepler.gl UMD bundle after the globals are in place, then run
+          // the app bootstrap scripts (marked as type="text/kepler-bootstrap").
+          loadScript("https://unpkg.com/kepler.gl@3.3.0-alpha.41/umd/keplergl.min.js")
+            .then(function() {
+              var bootstraps = document.querySelectorAll('script[type="text/kepler-bootstrap"]');
+              bootstraps.forEach(function(node) {
+                var script = document.createElement('script');
+                script.text = node.textContent;
+                document.body.appendChild(script);
+              });
+            })
+            .catch(function(error) {
+              console.error('kepler.gl: failed to load UMD bundle', error);
+              window._keplerShowLoadError('Failed to load the map bundle. Check your internet connection and reload the page.');
+            });
+        </script>
+        <style type="text/css">
+          body {margin: 0; padding: 0; overflow: hidden;}
+          #app {position: fixed; inset: 0;}
+          #kepler-load-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #29323c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 9999;
+            font-family: ff-clan-web-pro, 'Helvetica Neue', Helvetica, sans-serif;
+            color: #a0a7b4;
+          }
+          #kepler-load-screen .kepler-spinner {
+            width: 48px; height: 48px;
+            border: 4px solid rgba(255,255,255,0.08);
+            border-top-color: #1fbad6;
+            border-radius: 50%;
+            animation: kepler-spin 0.8s linear infinite;
+          }
+          #kepler-load-screen .kepler-load-label {
+            font-size: 13px;
+            letter-spacing: 0.5px;
+          }
+          #kepler-load-screen .kepler-load-error {
+            font-size: 13px;
+            color: #f05e45;
+            max-width: 360px;
+            text-align: center;
+            line-height: 1.5;
+          }
+          @keyframes kepler-spin { to { transform: rotate(360deg); } }
+        </style>
+
+        <!--MapBox token-->
+        <!--
+          SECURITY NOTE: Your Mapbox access token is embedded below in plain text.
+          Anyone with access to this HTML file can see and use this token.
+          Consider using a scoped token with URL restrictions to limit misuse.
+          See: https://docs.mapbox.com/accounts/guides/tokens/#url-restrictions
+        -->
+        <script>
+          /**
+           * Provide your MapBox Token
+           **/
+          window.MAPBOX_TOKEN = "";
+          window.WARNING_MESSAGE = 'No Mapbox token provided. Mapbox basemaps will not be available. To enable them, edit this file and set MAPBOX_TOKEN to your Mapbox access key.';
+        </script>
+      </head>
+      <body>
+        <!-- We will put our React component inside this div. -->
+        <div id="app">
+          <div id="kepler-load-screen">
+            <div class="kepler-spinner"></div>
+            <div class="kepler-load-label">Loading map…</div>
+          </div>
+        </div>
+
+        <!--
+          Load our React component. This script is not executed inline: it is run
+          by the module shim in <head> once the kepler.gl UMD bundle (and its
+          global peer dependencies) have finished loading.
+        -->
+        <script type="text/kepler-bootstrap">
+          /* Validate Mapbox Token */
+          if ((MAPBOX_TOKEN || '') === '' || MAPBOX_TOKEN === 'PROVIDE_MAPBOX_TOKEN') {
+            console.warn('[kepler.gl]', WARNING_MESSAGE);
+          }
+
+          const branding = {"appName":"kepler.gl","appWebsite":"http://kepler.gl/","appIcon":null,"appNameColor":"#1FBAD6"};
+
+          /** STORE **/
+          // Pre-seed styleType so the correct basemap fetch starts on the very
+          // first render, avoiding a flash of the default dark basemap.
+          // options.config has the versioned envelope shape: { version, config: { mapStyle, ... } }
+          const savedStyleType = "openfreemap-dark";
+
+          const reducers = (function createReducers(redux, keplerGl, styleType) {
+            return redux.combineReducers({
+              // mount keplerGl reducer
+              keplerGl: keplerGl.keplerGlReducer.initialState({
+                uiState: {
+                  readOnly: true,
+                  currentModal: null,
+                  exportMap: Object.assign({}, keplerGl.INITIAL_UI_STATE.exportMap, branding)
+                },
+                ...(styleType ? {mapStyle: {styleType, mapStyles: {"openfreemap-dark": {"id": "openfreemap-dark", "label": "OpenFreeMap Dark (No API Key)", "url": "https://tiles.openfreemap.org/styles/dark", "icon": "", "layerGroups": []}}}} : {})
+              })
+            });
+          }(Redux, KeplerGl, savedStyleType));
+
+          const middleWares = (function createMiddlewares(keplerGl) {
+            // The mount-time style load can share the request started by addDataToMap.
+            // Give the basemap time to recover even when preparing the saved map took a while.
+            let styleToRetry = savedStyleType || keplerGl.DEFAULT_BASE_MAP_STYLE;
+            let retryScheduled = false;
+            const retryInitialBasemap = ({dispatch, getState}) => next => action => {
+              const result = next(action);
+              if (!styleToRetry) return result;
+
+              const mapStyle = getState().keplerGl.map?.mapStyle;
+              if (mapStyle?.styleType !== styleToRetry || mapStyle.mapStyles[styleToRetry]?.style) {
+                styleToRetry = null;
+              } else if (
+                !retryScheduled &&
+                action.type === keplerGl.ActionTypes.LOAD_MAP_STYLE_ERR &&
+                keplerGl.unwrap(action).payload.ids.includes(styleToRetry)
+              ) {
+                retryScheduled = true;
+                window.setTimeout(() => {
+                  // A different selection or a successful load clears styleToRetry above.
+                  const id = styleToRetry;
+                  styleToRetry = null;
+                  if (id && !getState().keplerGl.map.mapStyle.isLoading[id]) {
+                    dispatch(keplerGl.mapStyleChange(id));
+                  }
+                }, 500);
+              }
+              return result;
+            };
+            return keplerGl.enhanceReduxMiddleware([retryInitialBasemap]);
+          }(KeplerGl));
+
+          const enhancers = (function craeteEnhancers(redux, middles) {
+            return redux.applyMiddleware(...middles);
+          }(Redux, middleWares));
+
+          const store = (function createStore(redux, enhancers) {
+            return redux.createStore(
+              reducers,
+              {},
+              redux.compose(enhancers)
+            );
+          }(Redux, enhancers));
+          /** END STORE **/
+
+          /** COMPONENTS **/
+          var BrandLogo = (function createBrandLogo(react, branding) {
+            return function BrandLogo(props) {
+              var fixed = Boolean(props && props.fixed);
+              var icon = branding.appIcon
+                ? react.createElement("img", {
+                    src: branding.appIcon,
+                    alt: "",
+                    "aria-hidden": true,
+                    style: {width: "22px", height: "15px", objectFit: "contain"}
+                  })
+                : react.createElement(
+                    "svg",
+                    {width: "22px", height: "15px", viewBox: "0 0 22 15", "aria-hidden": true},
+                    react.createElement(
+                      "g",
+                      {transform: "translate(11, -3) rotate(45.000000)"},
+                      react.createElement("rect", {fill: "#535C6C", x: "0", y: "5", width: "10", height: "10"}),
+                      react.createElement("rect", {fill: "#1FBAD6", x: "5", y: "0", width: "10", height: "10"})
+                    )
+                  );
+
+              return react.createElement(
+                "div",
+                {
+                  className: fixed ? "logo-container" : "side-panel-logo",
+                  style: fixed
+                    ? {position: "fixed", zIndex: 10000, padding: "4px", display: "flex", alignItems: "center"}
+                    : {display: "flex", alignItems: "flex-start"}
+                },
+                react.createElement(
+                  "div",
+                  {style: {marginTop: fixed ? 0 : "3px"}},
+                  icon
+                ),
+                react.createElement(
+                  "div",
+                  {className: "logo__title", style: {marginLeft: "6px"}},
+                  react.createElement(
+                    "a",
+                    {
+                      className: "kepler_gl__logo logo__link",
+                      href: branding.appWebsite,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      style: {
+                        color: branding.appNameColor,
+                        fontFamily: "ff-clan-web-pro, 'Helvetica Neue', Helvetica, sans-serif",
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        letterSpacing: "1.17px",
+                        textDecoration: "none"
+                      }
+                    },
+                    react.createElement("span", {style: {color: branding.appNameColor}}, branding.appName)
+                  ),
+                  !fixed && props && props.version
+                    ? react.createElement(
+                        "div",
+                        {
+                          className: "logo__version",
+                          style: {fontSize: "10px", color: "#a0a7b4", letterSpacing: "0.83px", lineHeight: "14px"}
+                        },
+                        props.version
+                      )
+                    : null
+                )
+              );
+            };
+          }(React, branding));
+
+          /** Custom map control factory to restore export editing and chart display. **/
+          var CustomMapControlFactory = (function createCustomMapControl(react, keplerGl) {
+            var EffectControlFactory = keplerGl.EffectControlFactory;
+            var EffectManagerFactory = keplerGl.EffectManagerFactory;
+            var AnnotationControlFactory = keplerGl.AnnotationControlFactory;
+            var AnnotationManagerFactory = keplerGl.AnnotationManagerFactory;
+            var ChartControlFactory = keplerGl.ChartControlFactory;
+            var ChartManagerFactory = keplerGl.ChartManagerFactory;
+            var MapControlFactory = keplerGl.MapControlFactory;
+
+            if (
+              !EffectControlFactory ||
+              !EffectManagerFactory ||
+              !AnnotationControlFactory ||
+              !AnnotationManagerFactory ||
+              !ChartControlFactory ||
+              !ChartManagerFactory ||
+              !MapControlFactory
+            ) {
+              console.warn('kepler.gl: Export control factories not available, skipping control injection');
+              return null;
+            }
+
+            function ExportMapControlFactory(
+              EffectControl,
+              EffectManager,
+              AnnotationControl,
+              AnnotationManager,
+              ChartControl,
+              ChartManager
+            ) {
+              var args = Array.prototype.slice.call(arguments, 6);
+              var MapControl = MapControlFactory.apply(null, args);
+              var defaultActionComponents = MapControl.defaultActionComponents || [];
+
+              var ExportMapControl = function ExportMapControl(props) {
+                var readOnly = Boolean(props.readOnly);
+                var mapControls = props.mapControls || {};
+                var charts = props.charts || [];
+                var actionComponents = defaultActionComponents.filter(function(ActionComponent) {
+                  return !readOnly || ActionComponent !== AnnotationControl;
+                });
+                if (!readOnly) {
+                  actionComponents = actionComponents.concat([ChartControl, EffectControl]);
+                }
+                var showEffects = !readOnly && Boolean(mapControls.effect && mapControls.effect.active);
+                var showAnnotations = !readOnly && Boolean(mapControls.annotation && mapControls.annotation.active);
+                var showChartPanel = !readOnly && Boolean(mapControls.chart && mapControls.chart.active);
+                var hasPinnedCharts = charts.some(function(chart) { return chart.pinned !== false; });
+                var showCharts = readOnly ? charts.length > 0 : showChartPanel || hasPinnedCharts;
+                var rightPanelVisible = showEffects || showAnnotations || showCharts;
+                return react.createElement(
+                  'div',
+                  {style: {
+                    position: 'absolute',
+                    display: 'flex',
+                    top: (props.top || 0) + 'px',
+                    right: 0,
+                    zIndex: 1,
+                    maxHeight: '100%',
+                    pointerEvents: 'none'
+                  }},
+                  react.createElement(
+                    'div',
+                    {style: {position: 'relative', pointerEvents: 'all'}},
+                    react.createElement(MapControl, Object.assign({}, props, {top: 0, actionComponents: actionComponents}))
+                  ),
+                  rightPanelVisible
+                    ? react.createElement('div', {
+                        style: {
+                          maxHeight: '100%',
+                          overflow: 'hidden',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          pointerEvents: 'all',
+                          marginTop: '10px'
+                        }
+                      },
+                      showAnnotations ? react.createElement(AnnotationManager, null) : null,
+                      showCharts ? react.createElement(ChartManager, {
+                        panelActive: showChartPanel,
+                        isExport: readOnly
+                      }) : null,
+                      showEffects ? react.createElement(EffectManager, null) : null
+                      )
+                    : null
+                );
+              };
+
+              return ExportMapControl;
+            }
+            ExportMapControlFactory.deps = [
+              EffectControlFactory,
+              EffectManagerFactory,
+              AnnotationControlFactory,
+              AnnotationManagerFactory,
+              ChartControlFactory,
+              ChartManagerFactory
+            ].concat(MapControlFactory.deps);
+
+            return [MapControlFactory, ExportMapControlFactory];
+          }(React, KeplerGl));
+
+          var CustomPanelHeaderFactory = (function createCustomPanelHeader(react, keplerGl, BrandLogo) {
+            var PanelHeaderFactory = keplerGl.PanelHeaderFactory;
+            if (!PanelHeaderFactory) {
+              console.warn('kepler.gl: Panel header factory not available, skipping branding injection');
+              return null;
+            }
+
+            function ExportPanelHeaderFactory() {
+              var PanelHeader = PanelHeaderFactory.apply(null, arguments);
+              return function ExportPanelHeader(props) {
+                return react.createElement(
+                  PanelHeader,
+                  Object.assign({}, props, {logoComponent: BrandLogo})
+                );
+              };
+            }
+            ExportPanelHeaderFactory.deps = PanelHeaderFactory.deps;
+            return [PanelHeaderFactory, ExportPanelHeaderFactory];
+          }(React, KeplerGl, BrandLogo));
+
+          var CustomFactories = [CustomMapControlFactory, CustomPanelHeaderFactory].filter(Boolean);
+          var KeplerGlComponent = CustomFactories.length
+            ? KeplerGl.injectComponents(CustomFactories)
+            : KeplerGl.KeplerGl;
+
+          var KeplerElement = (function makeKeplerElement(react, keplerGl, mapboxToken, branding, BrandLogo) {
+            // Deck can draw at the canvas's intrinsic 300 x 150 size before its first resize.
+            // Wait for each map's CSS dimensions so the browser never stretches that frame.
+            const sizedDecks = new WeakSet();
+            const deckGlProps = {
+              layerFilter: function({layer}) {
+                const deck = layer.context.deck;
+                if (!deck || sizedDecks.has(deck)) return true;
+                const canvas = deck.getCanvas();
+                if (canvas?.clientWidth === undefined) return true;
+                const {clientWidth, clientHeight} = canvas;
+                if (!clientWidth || !clientHeight) return false;
+                const fitsCanvas = (width, height) => {
+                  // Client dimensions round fractional CSS pixels, e.g. in a split view.
+                  const matches = (w, h) => w > 0 && h > 0 &&
+                    Math.abs(width - w) <= 1 && Math.abs(height - h) <= 1;
+                  if (matches(clientWidth, clientHeight)) return true;
+                  // ResizeObserver reports the content box in inline/block order.
+                  const style = canvas.ownerDocument.defaultView.getComputedStyle(canvas);
+                  const w = clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                  const h = clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+                  return matches(w, h) || (/^(vertical|sideways)-/.test(style.writingMode) && matches(h, w));
+                };
+                if (!fitsCanvas(deck.width, deck.height)) return false;
+                // Older Deck can report a ready viewport before its intrinsic buffer resizes.
+                if (canvas.width === 300 && canvas.height === 150) {
+                  const size = deck.device?.canvasContext?.getCSSSize?.();
+                  if (size && !fitsCanvas(...size)) return false;
+                }
+                sizedDecks.add(deck);
+                return true;
+              }
+            };
+            return function App(dimensions) {
+              // Remove the loading overlay after the first render is painted.
+              // useEffect fires post-commit, so this is safe under React 19's
+              // concurrent renderer — the map is visible before the overlay goes away.
+              react.useEffect(function removeLoadScreen() {
+                var loadScreen = document.getElementById('kepler-load-screen');
+                if (loadScreen) loadScreen.remove();
+              }, []);
+              return react.createElement(
+                'div',
+                {style: {position: 'absolute', left: 0, width: '100%', height: '100%'}},
+                react.createElement(BrandLogo, {fixed: true}),
+                react.createElement(KeplerGlComponent, {
+                  mapboxApiAccessToken: mapboxToken,
+                  id: "map",
+                  mint: false,
+                  deckGlProps,
+                  width: dimensions.width,
+                  height: dimensions.height,
+                  appName: branding.appName,
+                  appWebsite: branding.appWebsite
+                })
+              )
+            }
+          }(React, KeplerGl, MAPBOX_TOKEN, branding, BrandLogo));
+
+          /**
+           * Customize map.
+           * In the following section you can use the store object to dispatch Kepler.gl actions
+           * to add new data and customize behavior
+           */
+          (function customize(keplerGl, store) {
+            const datasets = [{"version":"v1","data":{"id":"coimbatore_water_infra","label":"Coimbatore Water Infrastructure (OSM)","color":[0,212,255],"allData":[["Unnamed Drinking Water (node/14301530046)",11.044266,76.8622481,"Drinking Water","OpenStreetMap (Overpass API)","node/14301530046","","","","","https://www.openstreetmap.org/node/14301530046","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Drinking Water (node/6372238364)",11.0826654,76.9446737,"Drinking Water","OpenStreetMap (Overpass API)","node/6372238364","","","","","https://www.openstreetmap.org/node/6372238364","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Drinking Water (node/6422909035)",11.0464502,76.8526744,"Drinking Water","OpenStreetMap (Overpass API)","node/6422909035","","","","","https://www.openstreetmap.org/node/6422909035","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Drinking Water (node/6422911206)",11.0464784,76.8513685,"Drinking Water","OpenStreetMap (Overpass API)","node/6422911206","","","","","https://www.openstreetmap.org/node/6422911206","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137335734)",11.0546972,77.0172713,"Reservoir","OpenStreetMap (Overpass API)","way/1137335734","","","","","https://www.openstreetmap.org/way/1137335734","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137349834)",11.0523935,77.0162073,"Reservoir","OpenStreetMap (Overpass API)","way/1137349834","","","","","https://www.openstreetmap.org/way/1137349834","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137350365)",11.0535308,77.0188557,"Reservoir","OpenStreetMap (Overpass API)","way/1137350365","","","","","https://www.openstreetmap.org/way/1137350365","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137353379)",11.0553729,77.0252032,"Reservoir","OpenStreetMap (Overpass API)","way/1137353379","","","","","https://www.openstreetmap.org/way/1137353379","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137354240)",11.0568872,77.0173353,"Reservoir","OpenStreetMap (Overpass API)","way/1137354240","","","","","https://www.openstreetmap.org/way/1137354240","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137354662)",11.0512278,77.0152303,"Reservoir","OpenStreetMap (Overpass API)","way/1137354662","","","","","https://www.openstreetmap.org/way/1137354662","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/1137558137)",11.0523405,77.0197648,"Reservoir","OpenStreetMap (Overpass API)","way/1137558137","","","","","https://www.openstreetmap.org/way/1137558137","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/421039515)",11.0207748,77.079747,"Reservoir","OpenStreetMap (Overpass API)","way/421039515","","","","","https://www.openstreetmap.org/way/421039515","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Reservoir (way/480806550)",10.9597684,76.9942923,"Reservoir","OpenStreetMap (Overpass API)","way/480806550","","","","","https://www.openstreetmap.org/way/480806550","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Weir (constructed 1972)",10.9364799,76.9194741,"Reservoir","OpenStreetMap (Overpass API)","way/323419623","","","","","https://www.openstreetmap.org/way/323419623","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Point (node/8441992256)",11.082009,76.9153891,"Water Point","OpenStreetMap (Overpass API)","node/8441992256","","","","","https://www.openstreetmap.org/node/8441992256","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Storage Tank (node/11749480573)",10.9559554,76.9914658,"Water Storage Tank","OpenStreetMap (Overpass API)","node/11749480573","","","","","https://www.openstreetmap.org/node/11749480573","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Storage Tank (way/1234526254)",10.9987829,76.9729213,"Water Storage Tank","OpenStreetMap (Overpass API)","way/1234526254","","","","","https://www.openstreetmap.org/way/1234526254","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Water Tank",11.0004312,76.9969679,"Water Storage Tank","OpenStreetMap (Overpass API)","node/2017662437","","","","","https://www.openstreetmap.org/node/2017662437","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Barathipark water tank",11.0210743,76.9468423,"Water Tower","OpenStreetMap (Overpass API)","node/1425168170","","","","","https://www.openstreetmap.org/node/1425168170","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Cheran MaaNagar Water Tank",11.0534161,77.0181539,"Water Tower","OpenStreetMap (Overpass API)","way/858538963","Corporation of","","","","https://www.openstreetmap.org/way/858538963","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Puliyakulam Water Tank",11.0037879,76.9930576,"Water Tower","OpenStreetMap (Overpass API)","way/134927109","","","","","https://www.openstreetmap.org/way/134927109","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Ramakrishna Mills Water Tank",11.0515891,76.993387,"Water Tower","OpenStreetMap (Overpass API)","way/133734465","","","","","https://www.openstreetmap.org/way/133734465","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/14303949508)",11.0014162,76.9634722,"Water Tower","OpenStreetMap (Overpass API)","node/14303949508","","","","","https://www.openstreetmap.org/node/14303949508","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1444737004)",11.0442563,77.0142517,"Water Tower","OpenStreetMap (Overpass API)","node/1444737004","","","","","https://www.openstreetmap.org/node/1444737004","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1444788070)",11.0083352,76.9689874,"Water Tower","OpenStreetMap (Overpass API)","node/1444788070","","","","","https://www.openstreetmap.org/node/1444788070","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1482660882)",10.9449693,76.9364166,"Water Tower","OpenStreetMap (Overpass API)","node/1482660882","Siruvani Water Tank","","","","https://www.openstreetmap.org/node/1482660882","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1482716993)",10.9913209,76.9523231,"Water Tower","OpenStreetMap (Overpass API)","node/1482716993","","","","","https://www.openstreetmap.org/node/1482716993","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1482717059)",10.992445,76.9615121,"Water Tower","OpenStreetMap (Overpass API)","node/1482717059","","","","","https://www.openstreetmap.org/node/1482717059","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/1482717541)",11.0007632,77.0335504,"Water Tower","OpenStreetMap (Overpass API)","node/1482717541","","","","","https://www.openstreetmap.org/node/1482717541","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/3624482830)",11.0240018,77.0169603,"Water Tower","OpenStreetMap (Overpass API)","node/3624482830","","","","","https://www.openstreetmap.org/node/3624482830","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/5343670551)",11.0223832,76.9195291,"Water Tower","OpenStreetMap (Overpass API)","node/5343670551","","","","","https://www.openstreetmap.org/node/5343670551","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/5343670552)",11.0269983,76.9373336,"Water Tower","OpenStreetMap (Overpass API)","node/5343670552","","","","","https://www.openstreetmap.org/node/5343670552","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/5343670553)",11.0260821,76.9409037,"Water Tower","OpenStreetMap (Overpass API)","node/5343670553","","","","","https://www.openstreetmap.org/node/5343670553","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (node/827363747)",10.9969165,76.9742921,"Water Tower","OpenStreetMap (Overpass API)","node/827363747","","","","","https://www.openstreetmap.org/node/827363747","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (way/1240248389)",11.0198907,76.9589737,"Water Tower","OpenStreetMap (Overpass API) - microsoft/BuildingFootprints","way/1240248389","","","","","https://www.openstreetmap.org/way/1240248389","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (way/1285984397)",10.9757278,76.9963946,"Water Tower","OpenStreetMap (Overpass API)","way/1285984397","","","","","https://www.openstreetmap.org/way/1285984397","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (way/1300022612)",10.9626292,76.9492142,"Water Tower","OpenStreetMap (Overpass API)","way/1300022612","","","","","https://www.openstreetmap.org/way/1300022612","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Tower (way/134779383)",11.0475443,76.9493578,"Water Tower","OpenStreetMap (Overpass API)","way/134779383","","","","","https://www.openstreetmap.org/way/134779383","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Water Tank",11.0278728,76.983991,"Water Tower","OpenStreetMap (Overpass API)","node/282875725","","","","","https://www.openstreetmap.org/node/282875725","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Water Tank",11.0288312,76.9865077,"Water Tower","OpenStreetMap (Overpass API)","node/296492930","","","","","https://www.openstreetmap.org/node/296492930","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Well (way/1234526256)",10.9980149,76.972224,"Water Well","OpenStreetMap (Overpass API)","way/1234526256","","","","","https://www.openstreetmap.org/way/1234526256","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Well (way/1298538646)",10.9700244,76.9960173,"Water Well","OpenStreetMap (Overpass API)","way/1298538646","","","","","https://www.openstreetmap.org/way/1298538646","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Well (way/531088137)",10.9034135,76.8982155,"Water Well","OpenStreetMap (Overpass API)","way/531088137","","","","","https://www.openstreetmap.org/way/531088137","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unnamed Water Well (way/531088141)",10.9033255,76.8982553,"Water Well","OpenStreetMap (Overpass API)","way/531088141","","","","","https://www.openstreetmap.org/way/531088141","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"],["Unused Open Well",10.9392856,76.9152647,"Water Well","OpenStreetMap (Overpass API)","node/3302197660","Bird Nesting Habitat","","","","https://www.openstreetmap.org/node/3302197660","REAL_OSM_DATA","2026-12-19T05:07:22.610942+00:00"]],"fields":[{"name":"name","type":"string","format":"","analyzerType":"STRING"},{"name":"latitude","type":"real","format":"","analyzerType":"FLOAT"},{"name":"longitude","type":"real","format":"","analyzerType":"FLOAT"},{"name":"infrastructure_type","type":"string","format":"","analyzerType":"STRING"},{"name":"source","type":"string","format":"","analyzerType":"STRING"},{"name":"osm_id","type":"string","format":"","analyzerType":"STRING"},{"name":"operator","type":"string","format":"","analyzerType":"STRING"},{"name":"capacity","type":"string","format":"","analyzerType":"STRING"},{"name":"elevation","type":"string","format":"","analyzerType":"STRING"},{"name":"description","type":"string","format":"","analyzerType":"STRING"},{"name":"osm_url","type":"string","format":"","analyzerType":"STRING"},{"name":"data_origin","type":"string","format":"","analyzerType":"STRING"},{"name":"fetched_at_utc","type":"timestamp","format":"YYYY-M-DTHH:mm:ss.SSSSZZ","analyzerType":"DATETIME"}],"type":"","metadata":{"id":"coimbatore_water_infra","format":"","label":"Coimbatore Water Infrastructure (OSM)"},"disableDataOperation":false}},{"version":"v1","data":{"id":"-oeqgho","label":"Sattva_Apartment.csv","color":[143,47,191],"allData":[["Sattva Navaratna Residency",11.017056,76.988619]],"fields":[{"name":"name","type":"string","format":"","analyzerType":"STRING"},{"name":"lat","type":"real","format":"","analyzerType":"FLOAT"},{"name":"lng","type":"real","format":"","analyzerType":"FLOAT"}],"type":"","metadata":{"id":"-oeqgho","format":"row","label":"Sattva_Apartment.csv","size":60},"disableDataOperation":false}}];
+            const config = {"version":"v1","config":{"visState":{"filters":[],"layers":[{"id":"r8qomw","type":"point","config":{"dataId":"-oeqgho","columnMode":"points","label":"Sattva Navaratna Residency (Apartment)","color":[255,77,109],"highlightColor":[255,255,255,255],"columns":{"lat":"lat","lng":"lng"},"isVisible":true,"visConfig":{"drawOrderEnabled":false,"drawOrderField":"","pulseTrigger":"continuous","pulseTimeField":"","pulseDurationMs":1000,"glowEnabled":false,"glowExtent":2,"glowStrength":0.5,"pulseEnabled":false,"pulseMode":"pulse","pulseSpeed":1,"pulseExpansion":2,"radius":14,"fixedRadius":false,"opacity":1,"outline":true,"thickness":2.5,"strokeColor":[255,255,255],"colorRange":{"name":"Global Warming","type":"sequential","category":"Uber","colors":["#4C0035","#880030","#B72F15","#D6610A","#EF9100","#FFC300"]},"strokeColorRange":{"name":"Global Warming","type":"sequential","category":"Uber","colors":["#4C0035","#880030","#B72F15","#D6610A","#EF9100","#FFC300"]},"radiusRange":[0,50],"filled":true,"billboard":false,"allowHover":true,"showNeighborOnHover":false,"showHighlightColor":true},"hidden":false,"textLabel":[{"field":{"name":"name","type":"string"},"color":[255,255,255],"size":13,"weight":600,"offset":[0,-18],"anchor":"middle","alignment":"bottom","outlineWidth":2,"outlineColor":[15,23,42,255],"background":true,"backgroundColor":[15,23,42,215],"collisionEnabled":false}]},"visualChannels":{"colorField":null,"colorScale":"quantile","strokeColorField":null,"strokeColorScale":"quantile","sizeField":null,"sizeScale":"linear"}},{"id":"water-infra-points","type":"point","config":{"dataId":"coimbatore_water_infra","columnMode":"points","label":"Water Infrastructure Points (45)","color":[0,212,255],"highlightColor":[255,255,255,255],"columns":{"lat":"latitude","lng":"longitude"},"isVisible":true,"visConfig":{"drawOrderEnabled":false,"drawOrderField":"","pulseTrigger":"continuous","pulseTimeField":"","pulseDurationMs":1000,"glowEnabled":false,"glowExtent":2,"glowStrength":0.5,"pulseEnabled":false,"pulseMode":"pulse","pulseSpeed":1,"pulseExpansion":2,"radius":9,"fixedRadius":false,"opacity":0.95,"outline":true,"thickness":1.5,"strokeColor":[15,23,42],"colorRange":{"name":"AquaGuard Water Points","type":"qualitative","category":"Custom","colors":["#00D4FF"]},"strokeColorRange":{"name":"Dark Stroke","type":"sequential","category":"Custom","colors":["#0F172A"]},"radiusRange":[6,18],"filled":true,"billboard":false,"allowHover":true,"showNeighborOnHover":false,"showHighlightColor":true},"hidden":false,"textLabel":[{"field":null,"color":[226,232,240],"size":11,"weight":400,"offset":[0,-12],"anchor":"middle","alignment":"bottom","outlineWidth":2,"outlineColor":[15,23,42,255],"background":false,"backgroundColor":[15,23,42,200],"collisionEnabled":true}]},"visualChannels":{"colorField":null,"colorScale":"quantile","strokeColorField":null,"strokeColorScale":"quantile","sizeField":null,"sizeScale":"linear"}},{"id":"kr01vql","type":"hexagon","config":{"dataId":"coimbatore_water_infra","columnMode":"points","label":"Water Infrastructure Density (Hexbin)","color":[179,173,158],"highlightColor":[252,242,26,255],"tooltipFields":["name","infrastructure_type","latitude","longitude"],"columns":{"lat":"latitude","lng":"longitude"},"isVisible":true,"visConfig":{"opacity":0.48,"worldUnitSize":1.2,"resolution":8,"colorRange":{"name":"AquaGuard Density","type":"sequential","category":"Custom","colors":["#1E3A8A","#0284C7","#06B6D4","#2EC4B6","#FACC15","#F97316"]},"coverage":0.94,"sizeRange":[0,500],"percentile":[0,100],"elevationPercentile":[0,100],"elevationScale":5,"enableElevationZoomFactor":true,"fixedHeight":false,"colorAggregation":"count","sizeAggregation":"count","enable3d":false,"zeroCountHeight":false},"hidden":false,"textLabel":[{"field":{"name":"pointCount","type":"integer"},"color":[248,250,252],"size":12,"weight":600,"offset":[0,0],"anchor":"middle","alignment":"center","outlineWidth":2,"outlineColor":[15,23,42,255],"background":false,"backgroundColor":[15,23,42,200],"collisionEnabled":true}]},"visualChannels":{"colorField":null,"colorScale":"quantile","sizeField":null,"sizeScale":"linear"}}],"effects":[],"annotations":[],"interactionConfig":{"tooltip":{"fieldsToShow":{"coimbatore_water_infra":[{"name":"name","format":null},{"name":"infrastructure_type","format":null},{"name":"latitude","format":".6f"},{"name":"longitude","format":".6f"},{"name":"operator","format":null},{"name":"capacity","format":null},{"name":"source","format":null},{"name":"osm_id","format":null},{"name":"osm_url","format":null}],"-oeqgho":[{"name":"name","format":null},{"name":"lat","format":".6f"},{"name":"lng","format":".6f"}]},"timezone":null,"compareMode":false,"compareType":"absolute","enabled":true},"legend":{"hideInvisibleLayers":false,"highlightRanges":false,"fadeOtherLayers":false,"enabled":true},"brush":{"size":2.5,"enabled":false},"geocoder":{"limitSearch":false,"color":[255,0,0],"enabled":false},"coordinate":{"enabled":true},"annotation":{"enabled":false},"zoomOpacity":{"controllers":[],"enabled":false}},"layerBlending":"normal","overlayBlending":"normal","splitMaps":[],"animationConfig":{"currentTime":null,"speed":1,"timeFormat":null,"timezone":null},"editor":{"features":[],"visible":true},"layerOrder":["r8qomw","water-infra-points","kr01vql"],"groupBys":[],"joins":[]},"mapState":{"bearing":0,"dragRotate":false,"latitude":10.990948823561887,"longitude":76.93185060724238,"pitch":0,"zoom":10.567703861041675,"isSplit":false,"isViewportSynced":true,"isZoomLocked":false,"splitMapViewports":[],"maxPitch":60,"mapSplitMode":"SINGLE_MAP","swipeComparePercentage":50,"mapViewMode":"MODE_2D","globe":{"enabled":false,"config":{"atmosphere":true,"hugeHalo":true,"hugeHaloRadius":3.5,"hugeHaloOpacity":0.2,"azimuth":false,"azimuthAngle":45,"terminator":true,"terminatorOpacity":0.35,"basemap":true,"labels":false,"labelsColor":[114.75,114.75,114.75],"adminLines":true,"adminLinesColor":[40,63,93],"water":true,"waterColor":[17,35,48],"surface":true,"surfaceColor":[9,16,29],"backgroundColor":[4,9,17],"stars":true}}},"mapStyle":{"styleType":"openfreemap-dark","topLayerGroups":{},"visibleLayerGroups":{"label":true,"road":true,"border":false,"building":true,"water":true,"land":true,"3d building":false},"threeDBuildingColor":[15.035172933000911,15.035172933000911,15.035172933000911],"backgroundColor":[0,0,0],"mapStyles":{"openfreemap-dark":{"id":"openfreemap-dark","label":"OpenFreeMap Dark (No API Key)","url":"https://tiles.openfreemap.org/styles/dark","icon":"","layerGroups":[]}}},"uiState":{"mapControls":{"mapLegend":{"active":true,"settings":{"position":{"x":20,"y":20,"anchorX":"right","anchorY":"bottom"},"contentHeight":-1}},"chart":{"active":false},"cameraBookmarks":{"show":false,"settings":{"position":{"x":60,"y":20,"anchorX":"right","anchorY":"top"},"contentHeight":-1}},"mapInfo":{"active":true,"show":true}},"locale":"en","theme":"dark"}}};
+            const info = {"title":"AquaGuard Phase 3 - Coimbatore Water Infrastructure & Sattva Navaratna Residency","description":"45 verified real OpenStreetMap water infrastructure points (Coimbatore, Tamil Nadu), Sattva Navaratna Residency apartment marker, visible Point layer (cyan), 1.2 km Hexbin density layer (count aggregation), and configured tooltips."};
+
+            const loadedData = keplerGl.KeplerGlSchema.load(
+              datasets,
+              config
+            );
+
+            // Register before loading data so the first render sees the saved camera.
+            // The component reuses this entry with mint: false.
+            store.dispatch(keplerGl.registerEntry({id: "map", mapboxApiAccessToken: MAPBOX_TOKEN}));
+            store.dispatch(
+              keplerGl.addDataToMap({
+                datasets: loadedData.datasets,
+                config: loadedData.config,
+                info,
+                options: {centerMap: false}
+              })
+            );
+          }(KeplerGl, store));
+
+          /** Render at the size of the laid-out viewport, including on first mount. **/
+          (function mountMap() {
+            const container = document.getElementById('app');
+            const root = ReactDOM.createRoot(container);
+            let width, height;
+            function renderMap() {
+              if (width === container.clientWidth && height === container.clientHeight) return;
+              width = container.clientWidth;
+              height = container.clientHeight;
+              root.render(React.createElement(
+                ReactRedux.Provider,
+                {store},
+                React.createElement(KeplerElement, {width, height})
+              ));
+            }
+            renderMap();
+            new ResizeObserver(renderMap).observe(container);
+          }());
+        </script>
+      </body>
+    </html>
+  

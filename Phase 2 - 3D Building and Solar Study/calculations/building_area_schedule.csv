@@ -1,0 +1,14 @@
+Element,Category,Length_m,Width_m,Height_or_Depth_m,Elevation_Base_m,Area_m2,Volume_m3,Capacity_L,Status
+Ground Floor (G),Floor Level (GFA),25.0,20.0,3.5,0.0,500.0,1750.0,,ASSUMED_DESIGN (height PDF_BASELINE 3.5 m)
+First Floor (1),Floor Level (GFA),25.0,20.0,3.5,3.5,500.0,1750.0,,ASSUMED_DESIGN (height PDF_BASELINE 3.5 m)
+Second Floor (2),Floor Level (GFA),25.0,20.0,3.5,7.0,500.0,1750.0,,ASSUMED_DESIGN (height PDF_BASELINE 3.5 m)
+Third Floor (3),Floor Level (GFA),25.0,20.0,3.5,10.5,500.0,1750.0,,ASSUMED_DESIGN (height PDF_BASELINE 3.5 m)
+Fourth Floor (4),Floor Level (GFA),25.0,20.0,3.5,14.0,500.0,1750.0,,ASSUMED_DESIGN (height PDF_BASELINE 3.5 m)
+Gross Roof Catchment (FormIt Rectangle),Roof Catchment,25.0,20.0,0.0,17.5,500.0,,,ASSUMED_DESIGN
+Staircase & Lift Headroom,Roof Deduction,5.0,4.0,3.0,17.5,20.0,60.0,,ASSUMED_DESIGN
+Overhead Water Tank (OHT),Water Storage,3.0,2.0,1.5,18.7,6.0,9.0,9000,PDF_BASELINE example (3x2x1.5 m)
+Net Open Roof Slab (excl. headroom & OHT),Roof Catchment,,,,17.5,474.0,,,CALCULATED
+Green Roof Planter Zone,Roof Feature,8.0,5.0,0.25,17.5,40.0,10.0,,ASSUMED_DESIGN (PDF material)
+"Solar PV Array (12 panels, 11 deg South)",Roof Feature,12.0,2.0,,17.5,23.56,,,ASSUMED_DESIGN (4.8 kWp est.)
+Underground RCC Sump (near Gate),Water Storage,4.0,3.0,2.5,-2.5,12.0,30.0,30000,ASSUMED_DESIGN (near gate per PDF)
+Groundwater Recharge Pit,RWH Overflow,1.5,1.5,3.0,-3.0,1.77,5.3,,ASSUMED_DESIGN

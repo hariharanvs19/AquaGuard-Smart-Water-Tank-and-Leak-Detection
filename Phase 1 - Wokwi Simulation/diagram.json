@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "Hariharan V S (AquaGuard P16)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -185,
+      "left": 18,
+      "attrs": { "distance": "120" }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay1",
+      "top": -125,
+      "left": 295,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 240,
+      "left": 150,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw1",
+      "top": -120,
+      "left": -155,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -170,
+      "left": -275,
+      "attrs": { "color": "red", "label": "LEAK" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -65,
+      "left": -280,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 120,
+      "left": -220,
+      "attrs": { "volume": "0.3", "label": "ALARM" }
+    }
+  ],
+  "connections": [
+    [ "ultrasonic1:VCC", "uno:5V", "red", [ "v250", "h20" ] ],
+    [ "ultrasonic1:TRIG", "uno:2", "orange", [ "v55", "h110" ] ],
+    [ "ultrasonic1:ECHO", "uno:3", "yellow", [ "v45", "h95" ] ],
+    [ "ultrasonic1:GND", "uno:GND.2", "black", [ "v265", "h15" ] ],
+
+    [ "relay1:VCC", "uno:5V", "red", [ "v290", "h-175" ] ],
+    [ "relay1:GND", "uno:GND.3", "black", [ "v305", "h-160" ] ],
+    [ "relay1:IN", "uno:7", "green", [ "v65", "h-145" ] ],
+
+    [ "pot1:GND", "uno:GND.2", "black", [ "v-18", "h-40" ] ],
+    [ "pot1:SIG", "uno:A0", "blue", [ "v-25", "h20" ] ],
+    [ "pot1:VCC", "uno:5V", "red", [ "v-35", "h-55" ] ],
+
+    [ "sw1:2", "uno:4", "purple", [ "v85", "h320" ] ],
+    [ "sw1:1", "uno:GND.1", "black", [ "v50", "h235" ] ],
+
+    [ "led1:A", "uno:6", "red", [ "v45", "h410" ] ],
+    [ "led1:C", "r1:1", "gray", [ "v20" ] ],
+    [ "r1:2", "uno:GND.1", "black", [ "v20", "h355" ] ],
+
+    [ "bz1:2", "uno:8", "cyan", [ "v-180", "h350" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v-165", "h290" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AquaGuard Phase 3 — Coimbatore Water Infrastructure Map</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --panel-border: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #00d4ff;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  #app { display: flex; height: 100vh; width: 100vw; }
+  #sidebar {
+    width: 330px; min-width: 300px; background: var(--panel);
+    border-right: 1px solid var(--panel-border);
+    display: flex; flex-direction: column; overflow-y: auto; z-index: 10;
+  }
+  .header {
+    padding: 16px 18px; border-bottom: 1px solid var(--panel-border);
+    background: linear-gradient(135deg, #0f172a, #0b1a30);
+  }
+  .header h1 { margin: 0 0 4px 0; font-size: 16px; letter-spacing: 0.2px; color: #f8fafc; }
+  .header p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .badge {
+    display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(0, 212, 255, 0.12); border: 1px solid rgba(0, 212, 255, 0.35);
+    color: var(--accent); font-size: 11px; font-weight: 600;
+  }
+  .section { padding: 14px 18px; border-bottom: 1px solid var(--panel-border); }
+  .section h2 {
+    margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--muted);
+  }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; font-size: 13px; cursor: pointer;
+  }
+  .toggle-row input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+  .slider-row { margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .slider-row input[type=range] { width: 100%; accent-color: var(--accent); margin-top: 4px; }
+  .type-item {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; margin-bottom: 6px; cursor: pointer;
+  }
+  .type-left { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid #0f172a; }
+  .count { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .stat-box {
+    background: #0f172a; border: 1px solid var(--panel-border); border-radius: 8px; padding: 9px 10px;
+  }
+  .stat-val { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .upload-btn {
+    display: block; width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px dashed #38bdf8; background: rgba(56, 189, 248, 0.08);
+    color: #bae6fd; font-size: 12px; text-align: center; cursor: pointer;
+  }
+  .upload-btn:hover { background: rgba(56, 189, 248, 0.16); }
+  #apt-status { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+  .meta-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+  #map-wrap { flex: 1; position: relative; overflow: hidden; background: #09101d; }
+  canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  #controls {
+    position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 5;
+  }
+  .ctrl-btn {
+    width: 34px; height: 34px; border-radius: 8px; background: rgba(17, 24, 39, 0.92);
+    border: 1px solid #334155; color: var(--text); font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+  #tooltip {
+    position: absolute; pointer-events: none; display: none; z-index: 20;
+    background: rgba(15, 23, 42, 0.96); border: 1px solid #38bdf8;
+    border-radius: 9px; padding: 10px 12px; max-width: 300px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); font-size: 12px; line-height: 1.45;
+  }
+  #tooltip .tt-title { font-weight: 700; color: #f8fafc; margin-bottom: 4px; font-size: 13px; }
+  #tooltip .tt-type { font-weight: 600; margin-bottom: 6px; font-size: 11.5px; }
+  #tooltip .tt-row { display: flex; justify-content: space-between; gap: 10px; }
+  #tooltip .tt-k { color: var(--muted); }
+  #tooltip .tt-v { color: #e2e8f0; text-align: right; word-break: break-all; }
+  #scale-bar {
+    position: absolute; bottom: 14px; right: 14px; z-index: 5;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid #334155;
+    border-radius: 6px; padding: 5px 10px; font-size: 11px; color: var(--muted);
+  }
+  #bar-line { height: 3px; background: var(--text); margin-bottom: 3px; }
+  #legend-ramp {
+    position: absolute; bottom: 14px; left: 14px; z-index: 5;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid #334155;
+    border-radius: 8px; padding: 8px 10px; font-size: 11px; color: var(--muted);
+  }
+  .ramp {
+    width: 170px; height: 8px; border-radius: 4px; margin: 5px 0 3px 0;
+    background: linear-gradient(90deg, #1e3a8a, #0284c7, #06b6d4, #10b981, #facc15, #f97316);
+  }
+  .ramp-labels { display: flex; justify-content: space-between; font-size: 10px; }
+  #detail-card {
+    position: absolute; top: 14px; left: 14px; z-index: 15; display: none;
+    background: rgba(15, 23, 42, 0.96); border: 1px solid #334155; border-radius: 10px;
+    padding: 12px 14px; max-width: 310px; font-size: 12px; line-height: 1.45;
+  }
+  #detail-card a { color: #38bdf8; text-decoration: none; }
+  #detail-card a:hover { text-decoration: underline; }
+  .close-btn {
+    float: right; cursor: pointer; color: var(--muted); font-size: 15px; line-height: 1;
+    border: none; background: transparent;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="header">
+      <h1>AquaGuard — Phase 3 Map</h1>
+      <p>Coimbatore Water Infrastructure<br/>Tamil Nadu, India</p>
+      <span class="badge">REAL OPENSTREETMAP DATA</span>
+    </div>
+
+    <div class="section">
+      <h2>Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-visible">0</div>
+          <div class="stat-lbl">Visible Features</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-hexbins">0</div>
+          <div class="stat-lbl">Active Hexbins</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Map Layers</h2>
+      <label class="toggle-row">
+        <span>Point Layer (Infrastructure)</span>
+        <input type="checkbox" id="toggle-points" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Hexbin Density Layer</span>
+        <input type="checkbox" id="toggle-hex" checked />
+      </label>
+      <label class="toggle-row">
+        <span>Named Labels</span>
+        <input type="checkbox" id="toggle-labels" checked />
+      </label>
+      <label class="toggle-row">
+        <span>OSM Basemap Tiles (Online)</span>
+        <input type="checkbox" id="toggle-tiles" checked />
+      </label>
+      <div class="slider-row">
+        Hexbin Radius: <strong id="hex-radius-val" style="color:#f1f5f9">1.15 km</strong>
+        <input type="range" id="hex-radius" min="0.5" max="2.5" step="0.05" value="1.15" />
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Filter by Type</h2>
+      <div id="type-filters"></div>
+    </div>
+
+    <div class="section">
+      <h2>Apartment Overlay (Optional)</h2>
+      <label class="upload-btn" for="apt-file">Load apartment_locations.csv</label>
+      <input type="file" id="apt-file" accept=".csv" style="display:none" />
+      <div id="apt-status">No apartment CSV loaded yet. Use <code>data/apartment_locations_template.csv</code> with real coordinates.</div>
+    </div>
+
+    <div class="section">
+      <h2>Provenance & Notes</h2>
+      <p class="meta-note" id="meta-info"></p>
+      <p class="meta-note" style="margin-top:8px;">
+        Standalone interactive HTML map matching the kepler.gl v1 configuration saved in
+        <code>config/keplergl_config.json</code>. For native kepler.gl WebGL 3D view,
+        drag <code>config/keplergl_map_bundle.json</code> onto <strong>kepler.gl/demo</strong>.
+      </p>
+    </div>
+  </aside>
+
+  <main id="map-wrap">
+    <canvas id="map"></canvas>
+
+    <div id="controls">
+      <button class="ctrl-btn" id="btn-zoom-in" title="Zoom in">+</button>
+      <button class="ctrl-btn" id="btn-zoom-out" title="Zoom out">−</button>
+      <button class="ctrl-btn" id="btn-reset" title="Reset view">⌂</button>
+    </div>
+
+    <div id="legend-ramp">
+      <div>Hexbin Density (count / cell)</div>
+      <div class="ramp"></div>
+      <div class="ramp-labels"><span>1</span><span id="ramp-max">max</span></div>
+    </div>
+
+    <div id="scale-bar">
+      <div id="bar-line" style="width:80px"></div>
+      <div id="bar-label">2 km</div>
+    </div>
+
+    <div id="tooltip"></div>
+    <div id="detail-card"></div>
+  </main>
+</div>
+
+<script>
+const DATA = [{"name": "Unnamed Drinking Water (node/14301530046)", "latitude": 11.044266, "longitude": 76.8622481, "infrastructure_type": "Drinking Water", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/14301530046", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/14301530046", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Drinking Water (node/6372238364)", "latitude": 11.0826654, "longitude": 76.9446737, "infrastructure_type": "Drinking Water", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/6372238364", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/6372238364", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Drinking Water (node/6422909035)", "latitude": 11.0464502, "longitude": 76.8526744, "infrastructure_type": "Drinking Water", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/6422909035", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/6422909035", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Drinking Water (node/6422911206)", "latitude": 11.0464784, "longitude": 76.8513685, "infrastructure_type": "Drinking Water", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/6422911206", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/6422911206", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137335734)", "latitude": 11.0546972, "longitude": 77.0172713, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137335734", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137335734", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137349834)", "latitude": 11.0523935, "longitude": 77.0162073, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137349834", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137349834", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137350365)", "latitude": 11.0535308, "longitude": 77.0188557, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137350365", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137350365", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137353379)", "latitude": 11.0553729, "longitude": 77.0252032, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137353379", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137353379", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137354240)", "latitude": 11.0568872, "longitude": 77.0173353, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137354240", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137354240", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137354662)", "latitude": 11.0512278, "longitude": 77.0152303, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137354662", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137354662", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/1137558137)", "latitude": 11.0523405, "longitude": 77.0197648, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1137558137", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1137558137", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/421039515)", "latitude": 11.0207748, "longitude": 77.079747, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/421039515", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/421039515", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Reservoir (way/480806550)", "latitude": 10.9597684, "longitude": 76.9942923, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/480806550", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/480806550", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Weir (constructed 1972)", "latitude": 10.9364799, "longitude": 76.9194741, "infrastructure_type": "Reservoir", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/323419623", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/323419623", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Point (node/8441992256)", "latitude": 11.082009, "longitude": 76.9153891, "infrastructure_type": "Water Point", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/8441992256", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/8441992256", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Storage Tank (node/11749480573)", "latitude": 10.9559554, "longitude": 76.9914658, "infrastructure_type": "Water Storage Tank", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/11749480573", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/11749480573", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Storage Tank (way/1234526254)", "latitude": 10.9987829, "longitude": 76.9729213, "infrastructure_type": "Water Storage Tank", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1234526254", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1234526254", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Water Tank", "latitude": 11.0004312, "longitude": 76.9969679, "infrastructure_type": "Water Storage Tank", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/2017662437", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/2017662437", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Barathipark water tank", "latitude": 11.0210743, "longitude": 76.9468423, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1425168170", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1425168170", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Cheran MaaNagar Water Tank", "latitude": 11.0534161, "longitude": 77.0181539, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/858538963", "operator": "Corporation of", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/858538963", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Puliyakulam Water Tank", "latitude": 11.0037879, "longitude": 76.9930576, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/134927109", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/134927109", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Ramakrishna Mills Water Tank", "latitude": 11.0515891, "longitude": 76.993387, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/133734465", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/133734465", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/14303949508)", "latitude": 11.0014162, "longitude": 76.9634722, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/14303949508", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/14303949508", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1444737004)", "latitude": 11.0442563, "longitude": 77.0142517, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1444737004", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1444737004", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1444788070)", "latitude": 11.0083352, "longitude": 76.9689874, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1444788070", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1444788070", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1482660882)", "latitude": 10.9449693, "longitude": 76.9364166, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1482660882", "operator": "Siruvani Water Tank", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1482660882", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1482716993)", "latitude": 10.9913209, "longitude": 76.9523231, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1482716993", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1482716993", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1482717059)", "latitude": 10.992445, "longitude": 76.9615121, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1482717059", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1482717059", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/1482717541)", "latitude": 11.0007632, "longitude": 77.0335504, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/1482717541", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/1482717541", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/3624482830)", "latitude": 11.0240018, "longitude": 77.0169603, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/3624482830", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/3624482830", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/5343670551)", "latitude": 11.0223832, "longitude": 76.9195291, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/5343670551", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/5343670551", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/5343670552)", "latitude": 11.0269983, "longitude": 76.9373336, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/5343670552", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/5343670552", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/5343670553)", "latitude": 11.0260821, "longitude": 76.9409037, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/5343670553", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/5343670553", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (node/827363747)", "latitude": 10.9969165, "longitude": 76.9742921, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/827363747", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/827363747", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (way/1240248389)", "latitude": 11.0198907, "longitude": 76.9589737, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API) - microsoft/BuildingFootprints", "osm_id": "way/1240248389", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1240248389", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (way/1285984397)", "latitude": 10.9757278, "longitude": 76.9963946, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1285984397", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1285984397", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (way/1300022612)", "latitude": 10.9626292, "longitude": 76.9492142, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1300022612", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1300022612", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Tower (way/134779383)", "latitude": 11.0475443, "longitude": 76.9493578, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/134779383", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/134779383", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Water Tank", "latitude": 11.0278728, "longitude": 76.983991, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/282875725", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/282875725", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Water Tank", "latitude": 11.0288312, "longitude": 76.9865077, "infrastructure_type": "Water Tower", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/296492930", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/296492930", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Well (way/1234526256)", "latitude": 10.9980149, "longitude": 76.972224, "infrastructure_type": "Water Well", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1234526256", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1234526256", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Well (way/1298538646)", "latitude": 10.9700244, "longitude": 76.9960173, "infrastructure_type": "Water Well", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/1298538646", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/1298538646", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Well (way/531088137)", "latitude": 10.9034135, "longitude": 76.8982155, "infrastructure_type": "Water Well", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/531088137", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/531088137", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unnamed Water Well (way/531088141)", "latitude": 10.9033255, "longitude": 76.8982553, "infrastructure_type": "Water Well", "source": "OpenStreetMap (Overpass API)", "osm_id": "way/531088141", "operator": "", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/way/531088141", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}, {"name": "Unused Open Well", "latitude": 10.9392856, "longitude": 76.9152647, "infrastructure_type": "Water Well", "source": "OpenStreetMap (Overpass API)", "osm_id": "node/3302197660", "operator": "Bird Nesting Habitat", "capacity": "", "elevation": "", "description": "", "osm_url": "https://www.openstreetmap.org/node/3302197660", "data_origin": "REAL_OSM_DATA", "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00"}];
+const META = {"project": "AquaGuard - Phase 3", "location": "Coimbatore, Tamil Nadu, India", "source": "OpenStreetMap via Overpass API", "endpoint": "https://overpass-api.de/api/interpreter", "bbox_swne": [10.9, 76.85, 11.12, 77.08], "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00", "osm_timestamp_base": "2026-12-19T05:05:50Z", "feature_count": 45};
+const TYPE_COLORS = {"Water Tower": "#00D4FF", "Reservoir": "#3B82F6", "Water Storage Tank": "#F59E0B", "Water Well": "#10B981", "Drinking Water": "#A855F7", "Water Point": "#F43F5E"};
+const TYPE_ORDER = ["Water Tower", "Reservoir", "Water Well", "Drinking Water", "Water Storage Tank", "Water Point"];
+const HEX_RAMP = ["#1e3a8a","#0284c7","#06b6d4","#10b981","#facc15","#f97316"];
+
+const EARTH_R = 6378137;
+const TILE_SIZE = 256;
+
+function latLonToMerc(lat, lon) {
+  const x = EARTH_R * lon * Math.PI / 180;
+  const clamped = Math.max(Math.min(lat, 85.0511), -85.0511);
+  const y = EARTH_R * Math.log(Math.tan(Math.PI / 4 + (clamped * Math.PI / 180) / 2));
+  return [x, y];
+}
+
+function mercToWorldPx(mx, my, zoom) {
+  const scale = TILE_SIZE * Math.pow(2, zoom);
+  const wx = (mx / (2 * Math.PI * EARTH_R) + 0.5) * scale;
+  const wy = (0.5 - my / (2 * Math.PI * EARTH_R)) * scale;
+  return [wx, wy];
+}
+
+function worldPxToMerc(wx, wy, zoom) {
+  const scale = TILE_SIZE * Math.pow(2, zoom);
+  const mx = (wx / scale - 0.5) * (2 * Math.PI * EARTH_R);
+  const my = (0.5 - wy / scale) * (2 * Math.PI * EARTH_R);
+  return [mx, my];
+}
+
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+
+function interpolateColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  const scaled = t * (HEX_RAMP.length - 1);
+  const i = Math.floor(scaled);
+  const f = scaled - i;
+  const c0 = hexToRgb(HEX_RAMP[i]);
+  const c1 = hexToRgb(HEX_RAMP[Math.min(i + 1, HEX_RAMP.length - 1)]);
+  const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+  const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+  const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
+  return `rgb(${r},${g},${b})`;
+}
+
+// Precompute Mercator coordinates
+const POINTS = DATA.map(d => {
+  const [mx, my] = latLonToMerc(Number(d.latitude), Number(d.longitude));
+  return { ...d, mx, my };
+});
+
+let APARTMENTS = [];
+
+// Initial view centered on data
+const initBbox = META.bbox_swne || [10.90, 76.85, 11.12, 77.08];
+const initCenterLat = (initBbox[0] + initBbox[2]) / 2;
+const initCenterLon = (initBbox[1] + initBbox[3]) / 2;
+const [initMx, initMy] = latLonToMerc(initCenterLat, initCenterLon);
+
+let view = { cx: initMx, cy: initMy, zoom: 11.6 };
+let activeTypes = new Set(TYPE_ORDER);
+let showPoints = true;
+let showHex = true;
+let showLabels = true;
+let showTiles = true;
+let hexRadiusKm = 1.15;
+let hoverItem = null;
+
+// Tile cache
+const tileCache = new Map();
+function getTile(z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (tileCache.has(key)) return tileCache.get(key);
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  const rec = { img, loaded: false, failed: false };
+  img.onload = () => { rec.loaded = true; draw(); };
+  img.onerror = () => { rec.failed = true; };
+  // CartoDB Dark Matter tiles for clean dark kepler.gl aesthetic (falls back gracefully when offline)
+  img.src = `https://a.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}.png`;
+  tileCache.set(key, rec);
+  return rec;
+}
+
+// Sidebar setup
+const typeFiltersEl = document.getElementById("type-filters");
+const counts = {};
+POINTS.forEach(p => { counts[p.infrastructure_type] = (counts[p.infrastructure_type] || 0) + 1; });
+TYPE_ORDER.forEach(t => {
+  if (!counts[t]) return;
+  const lbl = document.createElement("label");
+  lbl.className = "type-item";
+  lbl.innerHTML = `<span class="type-left"><input type="checkbox" checked data-type="${t}" /><span class="swatch" style="background:${TYPE_COLORS[t]||'#94a3b8'}"></span><span>${t}</span></span><span class="count">${counts[t]}</span>`;
+  lbl.querySelector("input").addEventListener("change", e => {
+    if (e.target.checked) activeTypes.add(t); else activeTypes.delete(t);
+    draw();
+  });
+  typeFiltersEl.appendChild(lbl);
+});
+
+document.getElementById("meta-info").innerHTML =
+  `Source: <strong>${META.source || "OpenStreetMap (Overpass API)"}</strong><br/>` +
+  `Features: <strong>${POINTS.length}</strong> verified real records<br/>` +
+  `OSM Base: ${META.osm_timestamp_base || "N/A"}<br/>` +
+  `Fetched: ${(META.fetched_at_utc || "").slice(0,19).replace("T"," ")} UTC`;
+
+// Canvas
+const canvas = document.getElementById("map");
+const ctx = canvas.getContext("2d");
+const tooltip = document.getElementById("tooltip");
+const detailCard = document.getElementById("detail-card");
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.parentElement.clientWidth;
+  const h = canvas.parentElement.clientHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+
+function mercToScreen(mx, my) {
+  const w = canvas.parentElement.clientWidth;
+  const h = canvas.parentElement.clientHeight;
+  const [cwx, cwy] = mercToWorldPx(view.cx, view.cy, view.zoom);
+  const [wx, wy] = mercToWorldPx(mx, my, view.zoom);
+  return [w / 2 + (wx - cwx), h / 2 + (wy - cwy)];
+}
+
+function computeHexbins(pts, radiusM) {
+  const sqrt3 = Math.sqrt(3);
+  const map = new Map();
+  for (const p of pts) {
+    const q = (sqrt3 / 3 * p.mx - 1 / 3 * p.my) / radiusM;
+    const r = (2 / 3 * p.my) / radiusM;
+    const s = -q - r;
+    let rq = Math.round(q), rr = Math.round(r), rs = Math.round(s);
+    const dq = Math.abs(rq - q), dr = Math.abs(rr - r), ds = Math.abs(rs - s);
+    if (dq > dr && dq > ds) rq = -rr - rs;
+    else if (dr > ds) rr = -rq - rs;
+    const key = `${rq},${rr}`;
+    map.set(key, (map.get(key) || 0) + 1);
+  }
+  const bins = [];
+  for (const [key, count] of map.entries()) {
+    const [rq, rr] = key.split(",").map(Number);
+    const cx = radiusM * (sqrt3 * rq + (sqrt3 / 2) * rr);
+    const cy = radiusM * (1.5 * rr);
+    bins.push({ cx, cy, count });
+  }
+  return bins;
+}
+
+function drawGraticule(w, h) {
+  ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
+  ctx.lineWidth = 1;
+  ctx.font = "10px -apple-system, sans-serif";
+  ctx.fillStyle = "rgba(148, 163, 184, 0.7)";
+  for (let lat = 10.80; lat <= 11.25; lat += 0.05) {
+    const [, my] = latLonToMerc(lat, initCenterLon);
+    const [, sy] = mercToScreen(initMx, my);
+    if (sy < -10 || sy > h + 10) continue;
+    ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(w, sy); ctx.stroke();
+    ctx.fillText(lat.toFixed(2) + "°N", 8, sy - 4);
+  }
+  for (let lon = 76.75; lon <= 77.20; lon += 0.05) {
+    const [mx] = latLonToMerc(initCenterLat, lon);
+    const [sx] = mercToScreen(mx, initMy);
+    if (sx < -10 || sx > w + 10) continue;
+    ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, h); ctx.stroke();
+    ctx.fillText(lon.toFixed(2) + "°E", sx + 4, h - 8);
+  }
+}
+
+function drawTiles(w, h) {
+  const z = Math.max(2, Math.min(18, Math.round(view.zoom)));
+  const factor = Math.pow(2, view.zoom - z);
+  const ts = TILE_SIZE * factor;
+  const maxTile = Math.pow(2, z);
+  const [cwx, cwy] = mercToWorldPx(view.cx, view.cy, view.zoom);
+  const minTx = Math.floor((cwx - w / 2) / ts);
+  const maxTx = Math.floor((cwx + w / 2) / ts);
+  const minTy = Math.floor((cwy - h / 2) / ts);
+  const maxTy = Math.floor((cwy + h / 2) / ts);
+
+  ctx.save();
+  ctx.globalAlpha = 0.88;
+  for (let ty = minTy; ty <= maxTy; ty++) {
+    if (ty < 0 || ty >= maxTile) continue;
+    for (let tx = minTx; tx <= maxTx; tx++) {
+      const wxWrapped = ((tx % maxTile) + maxTile) % maxTile;
+      const tile = getTile(z, wxWrapped, ty);
+      if (tile.loaded) {
+        const dx = w / 2 + (tx * ts - cwx);
+        const dy = h / 2 + (ty * ts - cwy);
+        ctx.drawImage(tile.img, dx, dy, ts + 0.5, ts + 0.5);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function updateScaleBar() {
+  const cosLat = Math.cos(11.0 * Math.PI / 180);
+  const groundMPerPx = (2 * Math.PI * EARTH_R * cosLat) / (TILE_SIZE * Math.pow(2, view.zoom));
+  const targetPx = 90;
+  const rawM = targetPx * groundMPerPx;
+  const niceSteps = [200, 500, 1000, 2000, 5000, 10000, 20000];
+  let best = niceSteps[0];
+  for (const s of niceSteps) {
+    if (Math.abs(s - rawM) < Math.abs(best - rawM)) best = s;
+  }
+  const px = best / groundMPerPx;
+  document.getElementById("bar-line").style.width = Math.max(30, Math.round(px)) + "px";
+  document.getElementById("bar-label").textContent = best >= 1000 ? `${best / 1000} km` : `${best} m`;
+}
+
+function draw() {
+  const w = canvas.parentElement.clientWidth;
+  const h = canvas.parentElement.clientHeight;
+  ctx.fillStyle = "#09101d";
+  ctx.fillRect(0, 0, w, h);
+
+  if (showTiles) drawTiles(w, h);
+  drawGraticule(w, h);
+
+  const visible = POINTS.filter(p => activeTypes.has(p.infrastructure_type));
+  document.getElementById("stat-visible").textContent = visible.length;
+
+  // Hexbin layer
+  const radiusM = (hexRadiusKm * 1000) / Math.cos(11.0 * Math.PI / 180);
+  const bins = computeHexbins(visible, radiusM);
+  document.getElementById("stat-hexbins").textContent = bins.length;
+  const maxC = bins.reduce((m, b) => Math.max(m, b.count), 1);
+  document.getElementById("ramp-max").textContent = maxC;
+
+  if (showHex) {
+    for (const b of bins) {
+      const norm = maxC > 1 ? (b.count - 1) / (maxC - 1) : 0.35;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (60 * i - 30) * Math.PI / 180;
+        const [sx, sy] = mercToScreen(
+          b.cx + radiusM * 0.92 * Math.cos(ang),
+          b.cy + radiusM * 0.92 * Math.sin(ang)
+        );
+        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fillStyle = interpolateColor(norm);
+      ctx.globalAlpha = 0.45;
+      ctx.fill();
+      ctx.globalAlpha = 0.7;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (b.count >= 2) {
+        const [cx, cy] = mercToScreen(b.cx, b.cy);
+        ctx.fillStyle = "rgba(241,245,249,0.85)";
+        ctx.font = "bold 11px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(b.count), cx, cy + 4);
+      }
+    }
+  }
+
+  // Points layer
+  if (showPoints) {
+    const drawnLabels = new Set();
+    for (const p of visible) {
+      const [sx, sy] = mercToScreen(p.mx, p.my);
+      const isHover = hoverItem && hoverItem.osm_id === p.osm_id;
+      const r = isHover ? 9.5 : (p.infrastructure_type === "Water Tower" ? 6.5 : 5.5);
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = TYPE_COLORS[p.infrastructure_type] || "#94a3b8";
+      ctx.fill();
+      ctx.lineWidth = isHover ? 2.5 : 1.5;
+      ctx.strokeStyle = isHover ? "#ffffff" : "#0f172a";
+      ctx.stroke();
+
+      if (showLabels && !p.name.startsWith("Unnamed ") && p.name !== "Water Tank" && !drawnLabels.has(p.name)) {
+        drawnLabels.add(p.name);
+        ctx.font = "11px -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(p.name, sx + 10, sy - 5);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(p.name, sx + 9, sy - 6);
+      }
+    }
+  }
+
+  // User-uploaded apartment points
+  for (const a of APARTMENTS) {
+    const [sx, sy] = mercToScreen(a.mx, a.my);
+    ctx.beginPath();
+    ctx.moveTo(sx, sy - 8);
+    ctx.lineTo(sx + 7, sy + 6);
+    ctx.lineTo(sx - 7, sy + 6);
+    ctx.closePath();
+    ctx.fillStyle = "#facc15";
+    ctx.fill();
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  updateScaleBar();
+}
+
+// Hit testing
+function findNearest(x, y) {
+  let best = null;
+  let bestD = 14;
+  for (const a of APARTMENTS) {
+    const [sx, sy] = mercToScreen(a.mx, a.my);
+    const d = Math.hypot(sx - x, sy - y);
+    if (d < bestD) { bestD = d; best = { ...a, _isApartment: true }; }
+  }
+  if (showPoints) {
+    for (const p of POINTS) {
+      if (!activeTypes.has(p.infrastructure_type)) continue;
+      const [sx, sy] = mercToScreen(p.mx, p.my);
+      const d = Math.hypot(sx - x, sy - y);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+  }
+  return best;
+}
+
+// Drag & zoom
+let dragging = false, lastX = 0, lastY = 0;
+canvas.addEventListener("mousedown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener("mouseup", () => { dragging = false; });
+window.addEventListener("mousemove", e => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  if (dragging) {
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    const [cwx, cwy] = mercToWorldPx(view.cx, view.cy, view.zoom);
+    const [ncx, ncy] = worldPxToMerc(cwx - dx, cwy - dy, view.zoom);
+    view.cx = ncx; view.cy = ncy;
+    draw();
+    return;
+  }
+  if (mx >= 0 && my >= 0 && mx <= rect.width && my <= rect.height) {
+    const hit = findNearest(mx, my);
+    hoverItem = hit;
+    if (hit) {
+      canvas.style.cursor = "pointer";
+      tooltip.style.display = "block";
+      tooltip.style.left = Math.min(rect.width - 310, mx + 14) + "px";
+      tooltip.style.top = Math.min(rect.height - 170, my + 14) + "px";
+      if (hit._isApartment) {
+        tooltip.innerHTML = `<div class="tt-title">${hit.name}</div>
+          <div class="tt-type" style="color:#facc15">Apartment (User CSV)</div>
+          <div class="tt-row"><span class="tt-k">Coordinates</span><span class="tt-v">${Number(hit.latitude).toFixed(6)}, ${Number(hit.longitude).toFixed(6)}</span></div>
+          <div class="tt-row"><span class="tt-k">Area</span><span class="tt-v">${hit.area_locality || "—"}</span></div>`;
+      } else {
+        const c = TYPE_COLORS[hit.infrastructure_type] || "#94a3b8";
+        tooltip.innerHTML = `<div class="tt-title">${hit.name}</div>
+          <div class="tt-type" style="color:${c}">${hit.infrastructure_type}</div>
+          <div class="tt-row"><span class="tt-k">Latitude</span><span class="tt-v">${Number(hit.latitude).toFixed(6)}</span></div>
+          <div class="tt-row"><span class="tt-k">Longitude</span><span class="tt-v">${Number(hit.longitude).toFixed(6)}</span></div>
+          <div class="tt-row"><span class="tt-k">Operator</span><span class="tt-v">${hit.operator || "Not tagged"}</span></div>
+          <div class="tt-row"><span class="tt-k">Source</span><span class="tt-v">${hit.source}</span></div>
+          <div class="tt-row"><span class="tt-k">OSM ID</span><span class="tt-v">${hit.osm_id}</span></div>`;
+      }
+    } else {
+      canvas.style.cursor = "grab";
+      tooltip.style.display = "none";
+    }
+    draw();
+  }
+});
+
+canvas.addEventListener("click", e => {
+  const rect = canvas.getBoundingClientRect();
+  const hit = findNearest(e.clientX - rect.left, e.clientY - rect.top);
+  if (!hit || hit._isApartment) { detailCard.style.display = "none"; return; }
+  detailCard.style.display = "block";
+  detailCard.innerHTML = `<button class="close-btn" onclick="this.parentElement.style.display='none'">×</button>
+    <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${hit.name}</div>
+    <div style="color:${TYPE_COLORS[hit.infrastructure_type]||'#94a3b8'};font-weight:600;margin-bottom:6px;">${hit.infrastructure_type}</div>
+    <div><strong>Coords:</strong> ${Number(hit.latitude).toFixed(6)}, ${Number(hit.longitude).toFixed(6)}</div>
+    <div><strong>Operator:</strong> ${hit.operator || "Not tagged"}</div>
+    <div><strong>Capacity:</strong> ${hit.capacity || "Not tagged"}</div>
+    <div><strong>OSM ID:</strong> ${hit.osm_id}</div>
+    <div style="margin-top:6px;"><a href="${hit.osm_url}" target="_blank" rel="noopener">Open in OpenStreetMap ↗</a></div>`;
+});
+
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 0.35 : -0.35;
+  view.zoom = Math.max(9, Math.min(17, view.zoom + delta));
+  draw();
+}, { passive: false });
+
+document.getElementById("btn-zoom-in").onclick = () => { view.zoom = Math.min(17, view.zoom + 0.5); draw(); };
+document.getElementById("btn-zoom-out").onclick = () => { view.zoom = Math.max(9, view.zoom - 0.5); draw(); };
+document.getElementById("btn-reset").onclick = () => { view = { cx: initMx, cy: initMy, zoom: 11.6 }; draw(); };
+
+document.getElementById("toggle-points").onchange = e => { showPoints = e.target.checked; draw(); };
+document.getElementById("toggle-hex").onchange = e => { showHex = e.target.checked; draw(); };
+document.getElementById("toggle-labels").onchange = e => { showLabels = e.target.checked; draw(); };
+document.getElementById("toggle-tiles").onchange = e => { showTiles = e.target.checked; draw(); };
+document.getElementById("hex-radius").oninput = e => {
+  hexRadiusKm = parseFloat(e.target.value);
+  document.getElementById("hex-radius-val").textContent = hexRadiusKm.toFixed(2) + " km";
+  draw();
+};
+
+// Optional user apartment CSV loader
+document.getElementById("apt-file").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const lines = reader.result.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) {
+      document.getElementById("apt-status").textContent = "CSV has header only — no apartment rows found.";
+      return;
+    }
+    const headers = lines[0].split(",").map(h => h.trim());
+    const idxLat = headers.indexOf("latitude");
+    const idxLon = headers.indexOf("longitude");
+    const idxName = headers.indexOf("apartment_name");
+    const idxArea = headers.indexOf("area_locality");
+    if (idxLat < 0 || idxLon < 0) {
+      document.getElementById("apt-status").textContent = "Missing latitude/longitude columns.";
+      return;
+    }
+    const loaded = [];
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",").map(c => c.trim());
+      const lat = parseFloat(cols[idxLat]);
+      const lon = parseFloat(cols[idxLon]);
+      if (isFinite(lat) && isFinite(lon)) {
+        const [mx, my] = latLonToMerc(lat, lon);
+        loaded.push({ name: cols[idxName] || `Apartment #${i}`, area_locality: cols[idxArea] || "", latitude: lat, longitude: lon, mx, my });
+      }
+    }
+    APARTMENTS = loaded;
+    document.getElementById("apt-status").textContent = `Loaded ${loaded.length} real apartment location(s) (yellow triangles).`;
+    draw();
+  };
+  reader.readAsText(file);
+});
+
+window.addEventListener("resize", resize);
+resize();
+</script>
+</body>
+</html>

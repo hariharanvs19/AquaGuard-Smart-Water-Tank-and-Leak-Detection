@@ -1,0 +1,1437 @@
+{
+  "datasets": [
+    {
+      "version": "v1",
+      "data": {
+        "id": "coimbatore_water_infra",
+        "label": "Coimbatore Water Infrastructure (OSM)",
+        "color": [
+          0,
+          212,
+          255
+        ],
+        "allData": [
+          [
+            "Unnamed Drinking Water (node/14301530046)",
+            11.044266,
+            76.8622481,
+            "Drinking Water",
+            "OpenStreetMap (Overpass API)",
+            "node/14301530046",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/14301530046",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Drinking Water (node/6372238364)",
+            11.0826654,
+            76.9446737,
+            "Drinking Water",
+            "OpenStreetMap (Overpass API)",
+            "node/6372238364",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/6372238364",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Drinking Water (node/6422909035)",
+            11.0464502,
+            76.8526744,
+            "Drinking Water",
+            "OpenStreetMap (Overpass API)",
+            "node/6422909035",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/6422909035",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Drinking Water (node/6422911206)",
+            11.0464784,
+            76.8513685,
+            "Drinking Water",
+            "OpenStreetMap (Overpass API)",
+            "node/6422911206",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/6422911206",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137335734)",
+            11.0546972,
+            77.0172713,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137335734",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137335734",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137349834)",
+            11.0523935,
+            77.0162073,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137349834",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137349834",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137350365)",
+            11.0535308,
+            77.0188557,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137350365",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137350365",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137353379)",
+            11.0553729,
+            77.0252032,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137353379",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137353379",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137354240)",
+            11.0568872,
+            77.0173353,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137354240",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137354240",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137354662)",
+            11.0512278,
+            77.0152303,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137354662",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137354662",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/1137558137)",
+            11.0523405,
+            77.0197648,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/1137558137",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1137558137",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/421039515)",
+            11.0207748,
+            77.079747,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/421039515",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/421039515",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Reservoir (way/480806550)",
+            10.9597684,
+            76.9942923,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/480806550",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/480806550",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Weir (constructed 1972)",
+            10.9364799,
+            76.9194741,
+            "Reservoir",
+            "OpenStreetMap (Overpass API)",
+            "way/323419623",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/323419623",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Point (node/8441992256)",
+            11.082009,
+            76.9153891,
+            "Water Point",
+            "OpenStreetMap (Overpass API)",
+            "node/8441992256",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/8441992256",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Storage Tank (node/11749480573)",
+            10.9559554,
+            76.9914658,
+            "Water Storage Tank",
+            "OpenStreetMap (Overpass API)",
+            "node/11749480573",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/11749480573",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Storage Tank (way/1234526254)",
+            10.9987829,
+            76.9729213,
+            "Water Storage Tank",
+            "OpenStreetMap (Overpass API)",
+            "way/1234526254",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1234526254",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Water Tank",
+            11.0004312,
+            76.9969679,
+            "Water Storage Tank",
+            "OpenStreetMap (Overpass API)",
+            "node/2017662437",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/2017662437",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Barathipark water tank",
+            11.0210743,
+            76.9468423,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1425168170",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1425168170",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Cheran MaaNagar Water Tank",
+            11.0534161,
+            77.0181539,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/858538963",
+            "Corporation of",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/858538963",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Puliyakulam Water Tank",
+            11.0037879,
+            76.9930576,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/134927109",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/134927109",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Ramakrishna Mills Water Tank",
+            11.0515891,
+            76.993387,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/133734465",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/133734465",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/14303949508)",
+            11.0014162,
+            76.9634722,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/14303949508",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/14303949508",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1444737004)",
+            11.0442563,
+            77.0142517,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1444737004",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1444737004",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1444788070)",
+            11.0083352,
+            76.9689874,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1444788070",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1444788070",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1482660882)",
+            10.9449693,
+            76.9364166,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1482660882",
+            "Siruvani Water Tank",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1482660882",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1482716993)",
+            10.9913209,
+            76.9523231,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1482716993",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1482716993",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1482717059)",
+            10.992445,
+            76.9615121,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1482717059",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1482717059",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/1482717541)",
+            11.0007632,
+            77.0335504,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/1482717541",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/1482717541",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/3624482830)",
+            11.0240018,
+            77.0169603,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/3624482830",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/3624482830",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/5343670551)",
+            11.0223832,
+            76.9195291,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/5343670551",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/5343670551",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/5343670552)",
+            11.0269983,
+            76.9373336,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/5343670552",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/5343670552",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/5343670553)",
+            11.0260821,
+            76.9409037,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/5343670553",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/5343670553",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (node/827363747)",
+            10.9969165,
+            76.9742921,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/827363747",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/827363747",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (way/1240248389)",
+            11.0198907,
+            76.9589737,
+            "Water Tower",
+            "OpenStreetMap (Overpass API) - microsoft/BuildingFootprints",
+            "way/1240248389",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1240248389",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (way/1285984397)",
+            10.9757278,
+            76.9963946,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/1285984397",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1285984397",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (way/1300022612)",
+            10.9626292,
+            76.9492142,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/1300022612",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1300022612",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Tower (way/134779383)",
+            11.0475443,
+            76.9493578,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "way/134779383",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/134779383",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Water Tank",
+            11.0278728,
+            76.983991,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/282875725",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/282875725",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Water Tank",
+            11.0288312,
+            76.9865077,
+            "Water Tower",
+            "OpenStreetMap (Overpass API)",
+            "node/296492930",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/296492930",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Well (way/1234526256)",
+            10.9980149,
+            76.972224,
+            "Water Well",
+            "OpenStreetMap (Overpass API)",
+            "way/1234526256",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1234526256",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Well (way/1298538646)",
+            10.9700244,
+            76.9960173,
+            "Water Well",
+            "OpenStreetMap (Overpass API)",
+            "way/1298538646",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/1298538646",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Well (way/531088137)",
+            10.9034135,
+            76.8982155,
+            "Water Well",
+            "OpenStreetMap (Overpass API)",
+            "way/531088137",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/531088137",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unnamed Water Well (way/531088141)",
+            10.9033255,
+            76.8982553,
+            "Water Well",
+            "OpenStreetMap (Overpass API)",
+            "way/531088141",
+            "",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/way/531088141",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ],
+          [
+            "Unused Open Well",
+            10.9392856,
+            76.9152647,
+            "Water Well",
+            "OpenStreetMap (Overpass API)",
+            "node/3302197660",
+            "Bird Nesting Habitat",
+            "",
+            "",
+            "",
+            "https://www.openstreetmap.org/node/3302197660",
+            "REAL_OSM_DATA",
+            "2026-12-19T05:07:22.610942+00:00"
+          ]
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "latitude",
+            "type": "real",
+            "format": "",
+            "analyzerType": "FLOAT"
+          },
+          {
+            "name": "longitude",
+            "type": "real",
+            "format": "",
+            "analyzerType": "FLOAT"
+          },
+          {
+            "name": "infrastructure_type",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "osm_id",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "operator",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "capacity",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "elevation",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "osm_url",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "data_origin",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "fetched_at_utc",
+            "type": "timestamp",
+            "format": "YYYY-M-DTHH:mm:ss.SSSSZZ",
+            "analyzerType": "DATETIME"
+          }
+        ],
+        "type": "",
+        "metadata": {
+          "id": "coimbatore_water_infra",
+          "format": "",
+          "label": "Coimbatore Water Infrastructure (OSM)"
+        },
+        "disableDataOperation": false
+      }
+    },
+    {
+      "version": "v1",
+      "data": {
+        "id": "-oeqgho",
+        "label": "Sattva_Apartment.csv",
+        "color": [
+          143,
+          47,
+          191
+        ],
+        "allData": [
+          [
+            "Sattva Navaratna Residency",
+            11.017056,
+            76.988619
+          ]
+        ],
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "format": "",
+            "analyzerType": "STRING"
+          },
+          {
+            "name": "lat",
+            "type": "real",
+            "format": "",
+            "analyzerType": "FLOAT"
+          },
+          {
+            "name": "lng",
+            "type": "real",
+            "format": "",
+            "analyzerType": "FLOAT"
+          }
+        ],
+        "type": "",
+        "metadata": {
+          "id": "-oeqgho",
+          "format": "row",
+          "label": "Sattva_Apartment.csv",
+          "size": 60
+        },
+        "disableDataOperation": false
+      }
+    }
+  ],
+  "config": {
+    "version": "v1",
+    "config": {
+      "visState": {
+        "filters": [],
+        "layers": [
+          {
+            "id": "r8qomw",
+            "type": "point",
+            "config": {
+              "dataId": "-oeqgho",
+              "columnMode": "points",
+              "label": "Sattva Navaratna Residency (Apartment)",
+              "color": [
+                255,
+                77,
+                109
+              ],
+              "highlightColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "columns": {
+                "lat": "lat",
+                "lng": "lng"
+              },
+              "isVisible": true,
+              "visConfig": {
+                "drawOrderEnabled": false,
+                "drawOrderField": "",
+                "pulseTrigger": "continuous",
+                "pulseTimeField": "",
+                "pulseDurationMs": 1000,
+                "glowEnabled": false,
+                "glowExtent": 2,
+                "glowStrength": 0.5,
+                "pulseEnabled": false,
+                "pulseMode": "pulse",
+                "pulseSpeed": 1,
+                "pulseExpansion": 2,
+                "radius": 14,
+                "fixedRadius": false,
+                "opacity": 1.0,
+                "outline": true,
+                "thickness": 2.5,
+                "strokeColor": [
+                  255,
+                  255,
+                  255
+                ],
+                "colorRange": {
+                  "name": "Global Warming",
+                  "type": "sequential",
+                  "category": "Uber",
+                  "colors": [
+                    "#4C0035",
+                    "#880030",
+                    "#B72F15",
+                    "#D6610A",
+                    "#EF9100",
+                    "#FFC300"
+                  ]
+                },
+                "strokeColorRange": {
+                  "name": "Global Warming",
+                  "type": "sequential",
+                  "category": "Uber",
+                  "colors": [
+                    "#4C0035",
+                    "#880030",
+                    "#B72F15",
+                    "#D6610A",
+                    "#EF9100",
+                    "#FFC300"
+                  ]
+                },
+                "radiusRange": [
+                  0,
+                  50
+                ],
+                "filled": true,
+                "billboard": false,
+                "allowHover": true,
+                "showNeighborOnHover": false,
+                "showHighlightColor": true
+              },
+              "hidden": false,
+              "textLabel": [
+                {
+                  "field": {
+                    "name": "name",
+                    "type": "string"
+                  },
+                  "color": [
+                    255,
+                    255,
+                    255
+                  ],
+                  "size": 13,
+                  "weight": 600,
+                  "offset": [
+                    0,
+                    -18
+                  ],
+                  "anchor": "middle",
+                  "alignment": "bottom",
+                  "outlineWidth": 2,
+                  "outlineColor": [
+                    15,
+                    23,
+                    42,
+                    255
+                  ],
+                  "background": true,
+                  "backgroundColor": [
+                    15,
+                    23,
+                    42,
+                    215
+                  ],
+                  "collisionEnabled": false
+                }
+              ]
+            },
+            "visualChannels": {
+              "colorField": null,
+              "colorScale": "quantile",
+              "strokeColorField": null,
+              "strokeColorScale": "quantile",
+              "sizeField": null,
+              "sizeScale": "linear"
+            }
+          },
+          {
+            "id": "water-infra-points",
+            "type": "point",
+            "config": {
+              "dataId": "coimbatore_water_infra",
+              "columnMode": "points",
+              "label": "Water Infrastructure Points (45)",
+              "color": [
+                0,
+                212,
+                255
+              ],
+              "highlightColor": [
+                255,
+                255,
+                255,
+                255
+              ],
+              "columns": {
+                "lat": "latitude",
+                "lng": "longitude"
+              },
+              "isVisible": true,
+              "visConfig": {
+                "drawOrderEnabled": false,
+                "drawOrderField": "",
+                "pulseTrigger": "continuous",
+                "pulseTimeField": "",
+                "pulseDurationMs": 1000,
+                "glowEnabled": false,
+                "glowExtent": 2,
+                "glowStrength": 0.5,
+                "pulseEnabled": false,
+                "pulseMode": "pulse",
+                "pulseSpeed": 1,
+                "pulseExpansion": 2,
+                "radius": 9,
+                "fixedRadius": false,
+                "opacity": 0.95,
+                "outline": true,
+                "thickness": 1.5,
+                "strokeColor": [
+                  15,
+                  23,
+                  42
+                ],
+                "colorRange": {
+                  "name": "AquaGuard Water Points",
+                  "type": "qualitative",
+                  "category": "Custom",
+                  "colors": [
+                    "#00D4FF"
+                  ]
+                },
+                "strokeColorRange": {
+                  "name": "Dark Stroke",
+                  "type": "sequential",
+                  "category": "Custom",
+                  "colors": [
+                    "#0F172A"
+                  ]
+                },
+                "radiusRange": [
+                  6,
+                  18
+                ],
+                "filled": true,
+                "billboard": false,
+                "allowHover": true,
+                "showNeighborOnHover": false,
+                "showHighlightColor": true
+              },
+              "hidden": false,
+              "textLabel": [
+                {
+                  "field": null,
+                  "color": [
+                    226,
+                    232,
+                    240
+                  ],
+                  "size": 11,
+                  "weight": 400,
+                  "offset": [
+                    0,
+                    -12
+                  ],
+                  "anchor": "middle",
+                  "alignment": "bottom",
+                  "outlineWidth": 2,
+                  "outlineColor": [
+                    15,
+                    23,
+                    42,
+                    255
+                  ],
+                  "background": false,
+                  "backgroundColor": [
+                    15,
+                    23,
+                    42,
+                    200
+                  ],
+                  "collisionEnabled": true
+                }
+              ]
+            },
+            "visualChannels": {
+              "colorField": null,
+              "colorScale": "quantile",
+              "strokeColorField": null,
+              "strokeColorScale": "quantile",
+              "sizeField": null,
+              "sizeScale": "linear"
+            }
+          },
+          {
+            "id": "kr01vql",
+            "type": "hexagon",
+            "config": {
+              "dataId": "coimbatore_water_infra",
+              "columnMode": "points",
+              "label": "Water Infrastructure Density (Hexbin)",
+              "color": [
+                179,
+                173,
+                158
+              ],
+              "highlightColor": [
+                252,
+                242,
+                26,
+                255
+              ],
+              "tooltipFields": [
+                "name",
+                "infrastructure_type",
+                "latitude",
+                "longitude"
+              ],
+              "columns": {
+                "lat": "latitude",
+                "lng": "longitude"
+              },
+              "isVisible": true,
+              "visConfig": {
+                "opacity": 0.48,
+                "worldUnitSize": 1.2,
+                "resolution": 8,
+                "colorRange": {
+                  "name": "AquaGuard Density",
+                  "type": "sequential",
+                  "category": "Custom",
+                  "colors": [
+                    "#1E3A8A",
+                    "#0284C7",
+                    "#06B6D4",
+                    "#2EC4B6",
+                    "#FACC15",
+                    "#F97316"
+                  ]
+                },
+                "coverage": 0.94,
+                "sizeRange": [
+                  0,
+                  500
+                ],
+                "percentile": [
+                  0,
+                  100
+                ],
+                "elevationPercentile": [
+                  0,
+                  100
+                ],
+                "elevationScale": 5,
+                "enableElevationZoomFactor": true,
+                "fixedHeight": false,
+                "colorAggregation": "count",
+                "sizeAggregation": "count",
+                "enable3d": false,
+                "zeroCountHeight": false
+              },
+              "hidden": false,
+              "textLabel": [
+                {
+                  "field": {
+                    "name": "pointCount",
+                    "type": "integer"
+                  },
+                  "color": [
+                    248,
+                    250,
+                    252
+                  ],
+                  "size": 12,
+                  "weight": 600,
+                  "offset": [
+                    0,
+                    0
+                  ],
+                  "anchor": "middle",
+                  "alignment": "center",
+                  "outlineWidth": 2,
+                  "outlineColor": [
+                    15,
+                    23,
+                    42,
+                    255
+                  ],
+                  "background": false,
+                  "backgroundColor": [
+                    15,
+                    23,
+                    42,
+                    200
+                  ],
+                  "collisionEnabled": true
+                }
+              ]
+            },
+            "visualChannels": {
+              "colorField": null,
+              "colorScale": "quantile",
+              "sizeField": null,
+              "sizeScale": "linear"
+            }
+          }
+        ],
+        "effects": [],
+        "annotations": [],
+        "interactionConfig": {
+          "tooltip": {
+            "fieldsToShow": {
+              "coimbatore_water_infra": [
+                {
+                  "name": "name",
+                  "format": null
+                },
+                {
+                  "name": "infrastructure_type",
+                  "format": null
+                },
+                {
+                  "name": "latitude",
+                  "format": ".6f"
+                },
+                {
+                  "name": "longitude",
+                  "format": ".6f"
+                },
+                {
+                  "name": "operator",
+                  "format": null
+                },
+                {
+                  "name": "capacity",
+                  "format": null
+                },
+                {
+                  "name": "source",
+                  "format": null
+                },
+                {
+                  "name": "osm_id",
+                  "format": null
+                },
+                {
+                  "name": "osm_url",
+                  "format": null
+                }
+              ],
+              "-oeqgho": [
+                {
+                  "name": "name",
+                  "format": null
+                },
+                {
+                  "name": "lat",
+                  "format": ".6f"
+                },
+                {
+                  "name": "lng",
+                  "format": ".6f"
+                }
+              ]
+            },
+            "timezone": null,
+            "compareMode": false,
+            "compareType": "absolute",
+            "enabled": true
+          },
+          "legend": {
+            "hideInvisibleLayers": false,
+            "highlightRanges": false,
+            "fadeOtherLayers": false,
+            "enabled": true
+          },
+          "brush": {
+            "size": 2.5,
+            "enabled": false
+          },
+          "geocoder": {
+            "limitSearch": false,
+            "color": [
+              255,
+              0,
+              0
+            ],
+            "enabled": false
+          },
+          "coordinate": {
+            "enabled": true
+          },
+          "annotation": {
+            "enabled": false
+          },
+          "zoomOpacity": {
+            "controllers": [],
+            "enabled": false
+          }
+        },
+        "layerBlending": "normal",
+        "overlayBlending": "normal",
+        "splitMaps": [],
+        "animationConfig": {
+          "currentTime": null,
+          "speed": 1,
+          "timeFormat": null,
+          "timezone": null
+        },
+        "editor": {
+          "features": [],
+          "visible": true
+        },
+        "layerOrder": [
+          "r8qomw",
+          "water-infra-points",
+          "kr01vql"
+        ],
+        "groupBys": [],
+        "joins": []
+      },
+      "mapState": {
+        "bearing": 0,
+        "dragRotate": false,
+        "latitude": 11.011929,
+        "longitude": 76.968588,
+        "pitch": 0,
+        "zoom": 11.35,
+        "isSplit": false,
+        "isViewportSynced": true,
+        "isZoomLocked": false,
+        "splitMapViewports": [],
+        "maxPitch": 60,
+        "mapSplitMode": "SINGLE_MAP",
+        "swipeComparePercentage": 50,
+        "mapViewMode": "MODE_2D",
+        "globe": {
+          "enabled": false,
+          "config": {
+            "atmosphere": true,
+            "hugeHalo": true,
+            "hugeHaloRadius": 3.5,
+            "hugeHaloOpacity": 0.2,
+            "azimuth": false,
+            "azimuthAngle": 45,
+            "terminator": true,
+            "terminatorOpacity": 0.35,
+            "basemap": true,
+            "labels": false,
+            "labelsColor": [
+              114.75,
+              114.75,
+              114.75
+            ],
+            "adminLines": true,
+            "adminLinesColor": [
+              40,
+              63,
+              93
+            ],
+            "water": true,
+            "waterColor": [
+              17,
+              35,
+              48
+            ],
+            "surface": true,
+            "surfaceColor": [
+              9,
+              16,
+              29
+            ],
+            "backgroundColor": [
+              4,
+              9,
+              17
+            ],
+            "stars": true
+          }
+        }
+      },
+      "mapStyle": {
+        "styleType": "dark-matter",
+        "topLayerGroups": {},
+        "visibleLayerGroups": {
+          "label": true,
+          "road": true,
+          "border": false,
+          "building": true,
+          "water": true,
+          "land": true,
+          "3d building": false
+        },
+        "threeDBuildingColor": [
+          15.035172933000911,
+          15.035172933000911,
+          15.035172933000911
+        ],
+        "backgroundColor": [
+          0,
+          0,
+          0
+        ],
+        "mapStyles": {}
+      },
+      "uiState": {
+        "mapControls": {
+          "mapLegend": {
+            "active": true,
+            "settings": {
+              "position": {
+                "x": 20,
+                "y": 20,
+                "anchorX": "right",
+                "anchorY": "bottom"
+              },
+              "contentHeight": -1
+            }
+          },
+          "chart": {
+            "active": false
+          },
+          "cameraBookmarks": {
+            "show": false,
+            "settings": {
+              "position": {
+                "x": 60,
+                "y": 20,
+                "anchorX": "right",
+                "anchorY": "top"
+              },
+              "contentHeight": -1
+            }
+          },
+          "mapInfo": {
+            "active": true,
+            "show": true
+          }
+        },
+        "locale": "en",
+        "theme": "dark"
+      }
+    }
+  },
+  "info": {
+    "app": "kepler.gl",
+    "created_at": "Sat Dec 19 2026 12:13:47 GMT+0530 (India Standard Time)",
+    "title": "AquaGuard Phase 3 - Coimbatore Water Infrastructure & Sattva Navaratna Residency",
+    "description": "45 verified real OpenStreetMap water infrastructure points (Coimbatore, Tamil Nadu), Sattva Navaratna Residency apartment marker, visible Point layer (cyan), 1.2 km Hexbin density layer (count aggregation), and configured tooltips.",
+    "appName": "kepler.gl",
+    "appWebsite": "http://kepler.gl/",
+    "source": "kepler.gl"
+  }
+}

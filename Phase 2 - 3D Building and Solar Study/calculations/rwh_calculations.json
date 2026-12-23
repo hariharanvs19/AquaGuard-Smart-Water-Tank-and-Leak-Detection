@@ -1,0 +1,116 @@
+{
+  "formula": "RWH Yield (L/year) = Roof Area (m2) x Annual Rainfall (mm/year) x Runoff Coefficient",
+  "unit_check": "1 mm depth over 1 m2 area = 0.001 m x 1 m2 = 0.001 m3 = 1 litre",
+  "roof_areas_m2": {
+    "gross_footprint": 500.0,
+    "headroom_deduction": 20.0,
+    "oht_plinth_deduction": 6.0,
+    "net_open_slab": 474.0,
+    "green_roof_zone": 40.0,
+    "solar_pv_panel_area": 24.0,
+    "solar_pv_projected_horizontal_m2": 23.56
+  },
+  "runoff_coefficients": {
+    "official_pdf_rcc": 0.8,
+    "green_roof_assumed": 0.4,
+    "composite_weighted": 0.768
+  },
+  "demand_40flat": {
+    "flats": 40,
+    "persons_per_flat": 4,
+    "total_residents": 160,
+    "lpcd": 135,
+    "daily_demand_L": 21600,
+    "annual_demand_L": 7884000,
+    "annual_demand_kL": 7884.0
+  },
+  "seasonal_rainfall_imd_mm": {
+    "Winter_Jan_Feb": 14.4,
+    "Summer_Mar_May": 116.3,
+    "SW_Monsoon_Jun_Sep": 158.9,
+    "NE_Monsoon_Oct_Dec": 328.9,
+    "NE_Monsoon_share_pct": 53.2,
+    "Annual_Total": 618.5
+  },
+  "annual_results": {
+    "PDF Low (600 mm/yr)": {
+      "rainfall_mm": 600.0,
+      "source_tag": "PDF_BASELINE",
+      "gross_500m2_C080_L": 240000.0,
+      "gross_500m2_C080_kL": 240.0,
+      "gross_days_of_40flat_demand": 11.11,
+      "gross_pct_annual_demand": 3.04,
+      "gross_tanker_equiv_count_6kL": 40.0,
+      "gross_tanker_value_inr": 40000.0,
+      "net_474m2_C080_L": 227520.0,
+      "net_474m2_C080_kL": 227.52,
+      "net_days_of_40flat_demand": 10.53,
+      "composite_greenroof_C0768_L": 230400.0,
+      "composite_days_of_40flat_demand": 10.67
+    },
+    "IMD 1991-2020 Normal (618.5 mm/yr)": {
+      "rainfall_mm": 618.5,
+      "source_tag": "VERIFIED_IMD_DATA",
+      "gross_500m2_C080_L": 247400.0,
+      "gross_500m2_C080_kL": 247.4,
+      "gross_days_of_40flat_demand": 11.45,
+      "gross_pct_annual_demand": 3.14,
+      "gross_tanker_equiv_count_6kL": 41.23,
+      "gross_tanker_value_inr": 41233.0,
+      "net_474m2_C080_L": 234535.2,
+      "net_474m2_C080_kL": 234.54,
+      "net_days_of_40flat_demand": 10.86,
+      "composite_greenroof_C0768_L": 237504.0,
+      "composite_days_of_40flat_demand": 11.0
+    },
+    "PDF Midpoint (650 mm/yr, Phase 4 KPI Default)": {
+      "rainfall_mm": 650.0,
+      "source_tag": "PDF_BASELINE",
+      "gross_500m2_C080_L": 260000.0,
+      "gross_500m2_C080_kL": 260.0,
+      "gross_days_of_40flat_demand": 12.04,
+      "gross_pct_annual_demand": 3.3,
+      "gross_tanker_equiv_count_6kL": 43.33,
+      "gross_tanker_value_inr": 43333.0,
+      "net_474m2_C080_L": 246480.0,
+      "net_474m2_C080_kL": 246.48,
+      "net_days_of_40flat_demand": 11.41,
+      "composite_greenroof_C0768_L": 249600.0,
+      "composite_days_of_40flat_demand": 11.56
+    },
+    "PDF High (700 mm/yr)": {
+      "rainfall_mm": 700.0,
+      "source_tag": "PDF_BASELINE",
+      "gross_500m2_C080_L": 280000.0,
+      "gross_500m2_C080_kL": 280.0,
+      "gross_days_of_40flat_demand": 12.96,
+      "gross_pct_annual_demand": 3.55,
+      "gross_tanker_equiv_count_6kL": 46.67,
+      "gross_tanker_value_inr": 46667.0,
+      "net_474m2_C080_L": 265440.0,
+      "net_474m2_C080_kL": 265.44,
+      "net_days_of_40flat_demand": 12.29,
+      "composite_greenroof_C0768_L": 268800.0,
+      "composite_days_of_40flat_demand": 12.44
+    }
+  },
+  "storage_analysis": {
+    "oht_capacity_L": 9000,
+    "oht_hours_of_demand": 10.0,
+    "sump_capacity_L": 30000,
+    "sump_days_of_demand": 1.39,
+    "total_storage_L": 39000,
+    "total_days_of_demand": 1.81,
+    "peak_month_name": "Oct",
+    "peak_month_rwh_L": 62440.0,
+    "peak_month_avg_daily_rwh_L": 2014.2,
+    "typical_25mm_storm_capture_L": 10000.0,
+    "typical_50mm_storm_capture_L": 20000.0,
+    "note": "A single 50 mm monsoon storm yields 20,000 L from the 500 m2 roof \u2014 fits comfortably within the 30,000 L underground sump, with excess routed to the groundwater recharge pit."
+  },
+  "phase4_integration": {
+    "excel_sheet": "1_Inputs_Assumptions",
+    "excel_cell": "B27",
+    "note": "Do NOT modify Phase 4 Excel automatically. Manually note: representative ASSUMED G+4 modeled roof = 500.0 m2 (gross) / 474.0 m2 (net). Replace with actual FormIt-measured Sattva site footprint when confirmed."
+  }
+}

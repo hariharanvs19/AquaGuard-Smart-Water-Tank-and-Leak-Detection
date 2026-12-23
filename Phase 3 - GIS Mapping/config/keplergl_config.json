@@ -1,0 +1,296 @@
+{
+  "version": "v1",
+  "config": {
+    "visState": {
+      "filters": [],
+      "layers": [
+        {
+          "id": "water-infra-hexbin",
+          "type": "hexagon",
+          "config": {
+            "dataId": "coimbatore_water_infra",
+            "label": "Infrastructure Density (Hexbin)",
+            "color": [
+              2,
+              132,
+              199
+            ],
+            "highlightColor": [
+              252,
+              242,
+              26,
+              255
+            ],
+            "columns": {
+              "lat": "latitude",
+              "lng": "longitude"
+            },
+            "isVisible": true,
+            "visConfig": {
+              "opacity": 0.55,
+              "worldUnitSize": 1.2,
+              "resolution": 8,
+              "colorRange": {
+                "name": "AquaGuard Density",
+                "type": "sequential",
+                "category": "Custom",
+                "colors": [
+                  "#1E3A8A",
+                  "#0284C7",
+                  "#06B6D4",
+                  "#10B981",
+                  "#FACC15",
+                  "#F97316"
+                ]
+              },
+              "coverage": 0.9,
+              "sizeRange": [
+                0,
+                500
+              ],
+              "percentile": [
+                0,
+                100
+              ],
+              "elevationPercentile": [
+                0,
+                100
+              ],
+              "elevationScale": 12,
+              "enableElevationZoomFactor": true,
+              "colorAggregation": "count",
+              "sizeAggregation": "count",
+              "enable3d": true
+            },
+            "hidden": false,
+            "textLabel": []
+          },
+          "visualChannels": {
+            "colorField": null,
+            "colorScale": "quantile",
+            "sizeField": null,
+            "sizeScale": "linear"
+          }
+        },
+        {
+          "id": "water-infra-points",
+          "type": "point",
+          "config": {
+            "dataId": "coimbatore_water_infra",
+            "label": "Water Infrastructure Points",
+            "color": [
+              0,
+              212,
+              255
+            ],
+            "highlightColor": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "columns": {
+              "lat": "latitude",
+              "lng": "longitude",
+              "altitude": null
+            },
+            "isVisible": true,
+            "visConfig": {
+              "radius": 11,
+              "fixedRadius": false,
+              "opacity": 0.92,
+              "outline": true,
+              "thickness": 1.5,
+              "strokeColor": [
+                15,
+                23,
+                42
+              ],
+              "colorRange": {
+                "name": "AquaGuard Infrastructure Types",
+                "type": "qualitative",
+                "category": "Custom",
+                "colors": [
+                  "#00D4FF",
+                  "#3B82F6",
+                  "#10B981",
+                  "#A855F7",
+                  "#F59E0B",
+                  "#F43F5E"
+                ],
+                "colorMap": [
+                  [
+                    "Water Tower",
+                    "#00D4FF"
+                  ],
+                  [
+                    "Reservoir",
+                    "#3B82F6"
+                  ],
+                  [
+                    "Water Well",
+                    "#10B981"
+                  ],
+                  [
+                    "Drinking Water",
+                    "#A855F7"
+                  ],
+                  [
+                    "Water Storage Tank",
+                    "#F59E0B"
+                  ],
+                  [
+                    "Water Point",
+                    "#F43F5E"
+                  ]
+                ]
+              },
+              "strokeColorRange": {
+                "name": "Dark Stroke",
+                "type": "sequential",
+                "category": "Custom",
+                "colors": [
+                  "#0F172A"
+                ]
+              },
+              "radiusRange": [
+                6,
+                20
+              ],
+              "filled": true
+            },
+            "hidden": false,
+            "textLabel": [
+              {
+                "field": {
+                  "name": "name",
+                  "type": "string"
+                },
+                "color": [
+                  226,
+                  232,
+                  240
+                ],
+                "size": 10,
+                "offset": [
+                  0,
+                  -14
+                ],
+                "anchor": "middle",
+                "alignment": "bottom",
+                "outlineWidth": 2,
+                "outlineColor": [
+                  15,
+                  23,
+                  42
+                ]
+              }
+            ]
+          },
+          "visualChannels": {
+            "colorField": {
+              "name": "infrastructure_type",
+              "type": "string"
+            },
+            "colorScale": "ordinal",
+            "strokeColorField": null,
+            "strokeColorScale": "quantile",
+            "sizeField": null,
+            "sizeScale": "linear"
+          }
+        }
+      ],
+      "interactionConfig": {
+        "tooltip": {
+          "fieldsToShow": {
+            "coimbatore_water_infra": [
+              {
+                "name": "name",
+                "format": null
+              },
+              {
+                "name": "infrastructure_type",
+                "format": null
+              },
+              {
+                "name": "latitude",
+                "format": ".6f"
+              },
+              {
+                "name": "longitude",
+                "format": ".6f"
+              },
+              {
+                "name": "operator",
+                "format": null
+              },
+              {
+                "name": "capacity",
+                "format": null
+              },
+              {
+                "name": "source",
+                "format": null
+              },
+              {
+                "name": "osm_id",
+                "format": null
+              },
+              {
+                "name": "osm_url",
+                "format": null
+              }
+            ]
+          },
+          "compareMode": false,
+          "compareType": "absolute",
+          "enabled": true
+        },
+        "brush": {
+          "size": 0.5,
+          "enabled": false
+        },
+        "geocoder": {
+          "enabled": false
+        },
+        "coordinate": {
+          "enabled": true
+        }
+      },
+      "layerBlending": "normal",
+      "splitMaps": [],
+      "animationConfig": {
+        "currentTime": null,
+        "speed": 1
+      }
+    },
+    "mapState": {
+      "bearing": 0,
+      "dragRotate": true,
+      "latitude": 11.011929,
+      "longitude": 76.968588,
+      "pitch": 35,
+      "zoom": 11.2,
+      "isSplit": false
+    },
+    "mapStyle": {
+      "styleType": "dark",
+      "topLayerGroups": {},
+      "visibleLayerGroups": {
+        "label": true,
+        "road": true,
+        "border": false,
+        "building": true,
+        "water": true,
+        "land": true,
+        "3d building": false
+      },
+      "threeDBuildingColor": [
+        9.665468314072013,
+        17.18305478057247,
+        31.1442867897876
+      ],
+      "mapStyles": {}
+    }
+  }
+}

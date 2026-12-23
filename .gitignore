@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment variables, secrets & API keys
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+*credentials*
+
+# Office & temporary lock files
+~$*.xlsx
+~$*.docx
+~$*.pptx
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Local backups & archives
+backups/
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDE / editor folders
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Logs
+*.log
+
+# Native CAD / project files kept local (uncomment if you want to commit .axm later)
+# *.axm
+
+# Excluded institutional / private reference material
+Source and Instructions/

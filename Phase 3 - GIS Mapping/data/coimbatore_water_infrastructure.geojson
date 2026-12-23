@@ -1,0 +1,1371 @@
+{
+  "type": "FeatureCollection",
+  "name": "Coimbatore Water Infrastructure (OpenStreetMap)",
+  "metadata": {
+    "project": "AquaGuard - Phase 3",
+    "location": "Coimbatore, Tamil Nadu, India",
+    "source": "OpenStreetMap via Overpass API",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "bbox_swne": [
+      10.9,
+      76.85,
+      11.12,
+      77.08
+    ],
+    "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+    "osm_timestamp_base": "2026-12-19T05:05:50Z",
+    "feature_count": 45
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8622481,
+          11.044266
+        ]
+      },
+      "properties": {
+        "osm_id": "node/14301530046",
+        "name": "Unnamed Drinking Water (node/14301530046)",
+        "infrastructure_type": "Drinking Water",
+        "latitude": 11.044266,
+        "longitude": 76.8622481,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "drinking_water",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/14301530046"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9446737,
+          11.0826654
+        ]
+      },
+      "properties": {
+        "osm_id": "node/6372238364",
+        "name": "Unnamed Drinking Water (node/6372238364)",
+        "infrastructure_type": "Drinking Water",
+        "latitude": 11.0826654,
+        "longitude": 76.9446737,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "drinking_water",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/6372238364"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8526744,
+          11.0464502
+        ]
+      },
+      "properties": {
+        "osm_id": "node/6422909035",
+        "name": "Unnamed Drinking Water (node/6422909035)",
+        "infrastructure_type": "Drinking Water",
+        "latitude": 11.0464502,
+        "longitude": 76.8526744,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "drinking_water",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/6422909035"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8513685,
+          11.0464784
+        ]
+      },
+      "properties": {
+        "osm_id": "node/6422911206",
+        "name": "Unnamed Drinking Water (node/6422911206)",
+        "infrastructure_type": "Drinking Water",
+        "latitude": 11.0464784,
+        "longitude": 76.8513685,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "drinking_water",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/6422911206"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0172713,
+          11.0546972
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137335734",
+        "name": "Unnamed Reservoir (way/1137335734)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0546972,
+        "longitude": 77.0172713,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137335734"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0162073,
+          11.0523935
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137349834",
+        "name": "Unnamed Reservoir (way/1137349834)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0523935,
+        "longitude": 77.0162073,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137349834"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0188557,
+          11.0535308
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137350365",
+        "name": "Unnamed Reservoir (way/1137350365)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0535308,
+        "longitude": 77.0188557,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137350365"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0252032,
+          11.0553729
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137353379",
+        "name": "Unnamed Reservoir (way/1137353379)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0553729,
+        "longitude": 77.0252032,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137353379"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0173353,
+          11.0568872
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137354240",
+        "name": "Unnamed Reservoir (way/1137354240)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0568872,
+        "longitude": 77.0173353,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137354240"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0152303,
+          11.0512278
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137354662",
+        "name": "Unnamed Reservoir (way/1137354662)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0512278,
+        "longitude": 77.0152303,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137354662"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0197648,
+          11.0523405
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1137558137",
+        "name": "Unnamed Reservoir (way/1137558137)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0523405,
+        "longitude": 77.0197648,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1137558137"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.079747,
+          11.0207748
+        ]
+      },
+      "properties": {
+        "osm_id": "way/421039515",
+        "name": "Unnamed Reservoir (way/421039515)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 11.0207748,
+        "longitude": 77.079747,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/421039515"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9942923,
+          10.9597684
+        ]
+      },
+      "properties": {
+        "osm_id": "way/480806550",
+        "name": "Unnamed Reservoir (way/480806550)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 10.9597684,
+        "longitude": 76.9942923,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/480806550"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9194741,
+          10.9364799
+        ]
+      },
+      "properties": {
+        "osm_id": "way/323419623",
+        "name": "Weir (constructed 1972)",
+        "infrastructure_type": "Reservoir",
+        "latitude": 10.9364799,
+        "longitude": 76.9194741,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "",
+        "osm_amenity": "",
+        "osm_water": "reservoir",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/323419623"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9153891,
+          11.082009
+        ]
+      },
+      "properties": {
+        "osm_id": "node/8441992256",
+        "name": "Unnamed Water Point (node/8441992256)",
+        "infrastructure_type": "Water Point",
+        "latitude": 11.082009,
+        "longitude": 76.9153891,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tap",
+        "osm_amenity": "water_point",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/8441992256"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9914658,
+          10.9559554
+        ]
+      },
+      "properties": {
+        "osm_id": "node/11749480573",
+        "name": "Unnamed Water Storage Tank (node/11749480573)",
+        "infrastructure_type": "Water Storage Tank",
+        "latitude": 10.9559554,
+        "longitude": 76.9914658,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "storage_tank",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "water",
+        "osm_url": "https://www.openstreetmap.org/node/11749480573"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9729213,
+          10.9987829
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1234526254",
+        "name": "Unnamed Water Storage Tank (way/1234526254)",
+        "infrastructure_type": "Water Storage Tank",
+        "latitude": 10.9987829,
+        "longitude": 76.9729213,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "storage_tank",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "water",
+        "osm_url": "https://www.openstreetmap.org/way/1234526254"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9969679,
+          11.0004312
+        ]
+      },
+      "properties": {
+        "osm_id": "node/2017662437",
+        "name": "Water Tank",
+        "infrastructure_type": "Water Storage Tank",
+        "latitude": 11.0004312,
+        "longitude": 76.9969679,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "storage_tank",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "water",
+        "osm_url": "https://www.openstreetmap.org/node/2017662437"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9468423,
+          11.0210743
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1425168170",
+        "name": "Barathipark water tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0210743,
+        "longitude": 76.9468423,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1425168170"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0181539,
+          11.0534161
+        ]
+      },
+      "properties": {
+        "osm_id": "way/858538963",
+        "name": "Cheran MaaNagar Water Tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0534161,
+        "longitude": 77.0181539,
+        "operator": "Corporation of",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/858538963"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9930576,
+          11.0037879
+        ]
+      },
+      "properties": {
+        "osm_id": "way/134927109",
+        "name": "Puliyakulam Water Tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0037879,
+        "longitude": 76.9930576,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/134927109"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.993387,
+          11.0515891
+        ]
+      },
+      "properties": {
+        "osm_id": "way/133734465",
+        "name": "Ramakrishna Mills Water Tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0515891,
+        "longitude": 76.993387,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/133734465"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9634722,
+          11.0014162
+        ]
+      },
+      "properties": {
+        "osm_id": "node/14303949508",
+        "name": "Unnamed Water Tower (node/14303949508)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0014162,
+        "longitude": 76.9634722,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/14303949508"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0142517,
+          11.0442563
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1444737004",
+        "name": "Unnamed Water Tower (node/1444737004)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0442563,
+        "longitude": 77.0142517,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1444737004"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9689874,
+          11.0083352
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1444788070",
+        "name": "Unnamed Water Tower (node/1444788070)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0083352,
+        "longitude": 76.9689874,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1444788070"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9364166,
+          10.9449693
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1482660882",
+        "name": "Unnamed Water Tower (node/1482660882)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.9449693,
+        "longitude": 76.9364166,
+        "operator": "Siruvani Water Tank",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1482660882"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9523231,
+          10.9913209
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1482716993",
+        "name": "Unnamed Water Tower (node/1482716993)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.9913209,
+        "longitude": 76.9523231,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1482716993"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9615121,
+          10.992445
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1482717059",
+        "name": "Unnamed Water Tower (node/1482717059)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.992445,
+        "longitude": 76.9615121,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1482717059"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0335504,
+          11.0007632
+        ]
+      },
+      "properties": {
+        "osm_id": "node/1482717541",
+        "name": "Unnamed Water Tower (node/1482717541)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0007632,
+        "longitude": 77.0335504,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/1482717541"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.0169603,
+          11.0240018
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3624482830",
+        "name": "Unnamed Water Tower (node/3624482830)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0240018,
+        "longitude": 77.0169603,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/3624482830"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9195291,
+          11.0223832
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5343670551",
+        "name": "Unnamed Water Tower (node/5343670551)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0223832,
+        "longitude": 76.9195291,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/5343670551"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9373336,
+          11.0269983
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5343670552",
+        "name": "Unnamed Water Tower (node/5343670552)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0269983,
+        "longitude": 76.9373336,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/5343670552"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9409037,
+          11.0260821
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5343670553",
+        "name": "Unnamed Water Tower (node/5343670553)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0260821,
+        "longitude": 76.9409037,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/5343670553"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9742921,
+          10.9969165
+        ]
+      },
+      "properties": {
+        "osm_id": "node/827363747",
+        "name": "Unnamed Water Tower (node/827363747)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.9969165,
+        "longitude": 76.9742921,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/827363747"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9589737,
+          11.0198907
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1240248389",
+        "name": "Unnamed Water Tower (way/1240248389)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0198907,
+        "longitude": 76.9589737,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API) - microsoft/BuildingFootprints",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1240248389"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9963946,
+          10.9757278
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1285984397",
+        "name": "Unnamed Water Tower (way/1285984397)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.9757278,
+        "longitude": 76.9963946,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1285984397"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9492142,
+          10.9626292
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1300022612",
+        "name": "Unnamed Water Tower (way/1300022612)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 10.9626292,
+        "longitude": 76.9492142,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1300022612"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9493578,
+          11.0475443
+        ]
+      },
+      "properties": {
+        "osm_id": "way/134779383",
+        "name": "Unnamed Water Tower (way/134779383)",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0475443,
+        "longitude": 76.9493578,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/134779383"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.983991,
+          11.0278728
+        ]
+      },
+      "properties": {
+        "osm_id": "node/282875725",
+        "name": "Water Tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0278728,
+        "longitude": 76.983991,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/282875725"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9865077,
+          11.0288312
+        ]
+      },
+      "properties": {
+        "osm_id": "node/296492930",
+        "name": "Water Tank",
+        "infrastructure_type": "Water Tower",
+        "latitude": 11.0288312,
+        "longitude": 76.9865077,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_tower",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/296492930"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.972224,
+          10.9980149
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1234526256",
+        "name": "Unnamed Water Well (way/1234526256)",
+        "infrastructure_type": "Water Well",
+        "latitude": 10.9980149,
+        "longitude": 76.972224,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_well",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1234526256"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9960173,
+          10.9700244
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1298538646",
+        "name": "Unnamed Water Well (way/1298538646)",
+        "infrastructure_type": "Water Well",
+        "latitude": 10.9700244,
+        "longitude": 76.9960173,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_well",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/1298538646"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8982155,
+          10.9034135
+        ]
+      },
+      "properties": {
+        "osm_id": "way/531088137",
+        "name": "Unnamed Water Well (way/531088137)",
+        "infrastructure_type": "Water Well",
+        "latitude": 10.9034135,
+        "longitude": 76.8982155,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_well",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/531088137"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.8982553,
+          10.9033255
+        ]
+      },
+      "properties": {
+        "osm_id": "way/531088141",
+        "name": "Unnamed Water Well (way/531088141)",
+        "infrastructure_type": "Water Well",
+        "latitude": 10.9033255,
+        "longitude": 76.8982553,
+        "operator": "",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_well",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/way/531088141"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.9152647,
+          10.9392856
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3302197660",
+        "name": "Unused Open Well",
+        "infrastructure_type": "Water Well",
+        "latitude": 10.9392856,
+        "longitude": 76.9152647,
+        "operator": "Bird Nesting Habitat",
+        "capacity": "",
+        "elevation": "",
+        "description": "",
+        "source": "OpenStreetMap (Overpass API)",
+        "data_origin": "REAL_OSM_DATA",
+        "fetched_at_utc": "2026-12-19T05:07:22.610942+00:00",
+        "osm_man_made": "water_well",
+        "osm_amenity": "",
+        "osm_water": "",
+        "osm_landuse": "",
+        "osm_content": "",
+        "osm_url": "https://www.openstreetmap.org/node/3302197660"
+      }
+    }
+  ]
+}
